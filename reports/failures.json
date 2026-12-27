@@ -1,0 +1,176 @@
+[
+ {
+  "model": "Untrained",
+  "kind": "names a column that does not exist",
+  "count": 667,
+  "of_questions": 1534
+ },
+ {
+  "model": "Untrained",
+  "kind": "runs, wrong rows: same number of joins (filter, aggregate or column choice)",
+  "count": 231,
+  "of_questions": 1534
+ },
+ {
+  "model": "Untrained",
+  "kind": "runs, wrong rows: more joins than the gold query",
+  "count": 81,
+  "of_questions": 1534
+ },
+ {
+  "model": "Untrained",
+  "kind": "runs, wrong rows: fewer joins than the gold query",
+  "count": 77,
+  "of_questions": 1534
+ },
+ {
+  "model": "Untrained",
+  "kind": "calls a function SQLite does not have",
+  "count": 38,
+  "of_questions": 1534
+ },
+ {
+  "model": "Untrained",
+  "kind": "names a table that does not exist",
+  "count": 32,
+  "of_questions": 1534
+ },
+ {
+  "model": "Untrained",
+  "kind": "is not valid SQL",
+  "count": 13,
+  "of_questions": 1534
+ },
+ {
+  "model": "Untrained",
+  "kind": "fails to run for another reason",
+  "count": 10,
+  "of_questions": 1534
+ },
+ {
+  "model": "Untrained",
+  "kind": "runs longer than the time limit",
+  "count": 4,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT",
+  "kind": "names a column that does not exist",
+  "count": 450,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT",
+  "kind": "runs, wrong rows: same number of joins (filter, aggregate or column choice)",
+  "count": 309,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT",
+  "kind": "refuses an answerable question",
+  "count": 82,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT",
+  "kind": "runs, wrong rows: more joins than the gold query",
+  "count": 82,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT",
+  "kind": "runs, wrong rows: fewer joins than the gold query",
+  "count": 81,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT",
+  "kind": "names a table that does not exist",
+  "count": 30,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT",
+  "kind": "is not valid SQL",
+  "count": 6,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT",
+  "kind": "calls a function SQLite does not have",
+  "count": 3,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT",
+  "kind": "fails to run for another reason",
+  "count": 1,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT",
+  "kind": "runs longer than the time limit",
+  "count": 1,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT + GRPO",
+  "kind": "names a column that does not exist",
+  "count": 457,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT + GRPO",
+  "kind": "runs, wrong rows: same number of joins (filter, aggregate or column choice)",
+  "count": 321,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT + GRPO",
+  "kind": "runs, wrong rows: fewer joins than the gold query",
+  "count": 83,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT + GRPO",
+  "kind": "runs, wrong rows: more joins than the gold query",
+  "count": 82,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT + GRPO",
+  "kind": "refuses an answerable question",
+  "count": 65,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT + GRPO",
+  "kind": "names a table that does not exist",
+  "count": 32,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT + GRPO",
+  "kind": "is not valid SQL",
+  "count": 7,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT + GRPO",
+  "kind": "fails to run for another reason",
+  "count": 2,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT + GRPO",
+  "kind": "runs longer than the time limit",
+  "count": 2,
+  "of_questions": 1534
+ },
+ {
+  "model": "SFT + GRPO",
+  "kind": "calls a function SQLite does not have",
+  "count": 2,
+  "of_questions": 1534
+ }
+]

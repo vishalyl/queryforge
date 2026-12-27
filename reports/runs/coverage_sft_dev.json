@@ -1,0 +1,68 @@
+{
+  "run": "coverage_sft_dev",
+  "command": "coverage.py sft_dev",
+  "config": {},
+  "seed": 17,
+  "git_commit": "d15d05b0acca586241a7315fabab8bb647fcb79c-dirty",
+  "time": "2026-12-25T19:50:12+05:30",
+  "output_path": "reports\\runs\\coverage_sft_dev.json",
+  "results": {
+    "sft_dev": {
+      "california_schools": {
+        "correct": 10,
+        "covered": 10,
+        "lucky": 2
+      },
+      "card_games": {
+        "correct": 39,
+        "covered": 35,
+        "lucky": 1
+      },
+      "codebase_community": {
+        "correct": 92,
+        "covered": 78,
+        "lucky": 4
+      },
+      "debit_card_specializing": {
+        "correct": 13,
+        "covered": 12,
+        "lucky": 4
+      },
+      "european_football_2": {
+        "correct": 61,
+        "covered": 47,
+        "lucky": 10
+      },
+      "financial": {
+        "correct": 18,
+        "covered": 17,
+        "lucky": 2
+      },
+      "formula_1": {
+        "correct": 52,
+        "covered": 51,
+        "lucky": 1
+      },
+      "student_club": {
+        "correct": 76,
+        "covered": 69,
+        "lucky": 9
+      },
+      "superhero": {
+        "correct": 62,
+        "covered": 62,
+        "lucky": 4
+      },
+      "thrombosis_prediction": {
+        "correct": 36,
+        "covered": 36,
+        "lucky": 1
+      },
+      "toxicology": {
+        "correct": 30,
+        "covered": 30,
+        "lucky": 5
+      }
+    }
+  }
+}

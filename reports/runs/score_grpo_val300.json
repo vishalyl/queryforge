@@ -1,0 +1,72 @@
+{
+  "run": "score_grpo_val300",
+  "command": "report.py grpo_val300",
+  "config": {
+    "timeout_s": 30.0,
+    "workers": 2,
+    "slow_s": 10.0,
+    "split": "val",
+    "bootstrap_resamples": 10000
+  },
+  "seed": 17,
+  "git_commit": "d15d05b0acca586241a7315fabab8bb647fcb79c",
+  "time": "2026-12-25T11:53:29+05:30",
+  "output_path": "reports\\runs\\score_grpo_val300.json",
+  "results": {
+    "n": 300,
+    "answerable": 300,
+    "unanswerable": 0,
+    "ex": {
+      "n": 300,
+      "value": 32.333333333333336,
+      "ci95": [
+        27.0,
+        37.67
+      ]
+    },
+    "robust_ex": {
+      "n": 300,
+      "value": 27.0,
+      "ci95": [
+        22.0,
+        32.0
+      ]
+    },
+    "lucky_rate": 16.49484536082474,
+    "coverage": 97.9381443298969,
+    "by_difficulty": {},
+    "executable": {
+      "n": 300,
+      "value": 52.333333333333336,
+      "ci95": [
+        46.67,
+        58.0
+      ]
+    },
+    "false_refusals": {
+      "n": 300,
+      "value": 6.0,
+      "ci95": [
+        3.33,
+        8.67
+      ]
+    },
+    "statuses": {
+      "ok": 97,
+      "pred_error": 125,
+      "refused": 18,
+      "wrong": 60
+    },
+    "generations": "reports\\preds\\grpo_val300.gen.jsonl",
+    "generations_sha256": "378b536c204f5c818ce6f61dcb350d8ccd168ddf7640a3cbbdbb74125b3c6898",
+    "verdicts_path": "reports\\preds\\grpo_val300.jsonl",
+    "altered_databases": [
+      "car_retails",
+      "hockey",
+      "mental_health_survey",
+      "olympics",
+      "university"
+    ],
+    "slow": []
+  }
+}

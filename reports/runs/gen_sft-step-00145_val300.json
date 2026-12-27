@@ -1,0 +1,31 @@
+{
+  "run": "gen_sft-step-00145_val300",
+  "command": "generate.py --stage sft-step-00145 --adapter ../../data/queryforge/runs/sft/step-00145 --sets val300",
+  "config": {
+    "precision": "bf16",
+    "batch_size": 32,
+    "batch_tokens": 36000,
+    "max_new_tokens": 192,
+    "model": {
+      "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+      "quantization": "nf4",
+      "attn_implementation": "sdpa"
+    },
+    "adapter": "..\\..\\data\\queryforge\\runs\\sft\\step-00145"
+  },
+  "seed": 17,
+  "git_commit": "802e769174ea46bd124a530c5d2b13ae0cfcd08b",
+  "time": "2026-12-25T01:15:41+05:30",
+  "output_path": "reports\\runs\\gen_sft-step-00145_val300.json",
+  "results": {
+    "generated": 300,
+    "seconds": 154.4,
+    "new_tokens": 14579,
+    "outputs": "reports\\preds\\sft-step-00145_val300.gen.jsonl",
+    "n": 300,
+    "prompt_config": "prompt",
+    "prompt_hash": "8196df684770f44cebda2daf7a9d9e81f95e9a6cb2cb032cbf5052f8429f4fed",
+    "trimmed_prompts": 83
+  }
+}

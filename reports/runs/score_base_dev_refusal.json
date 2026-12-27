@@ -1,0 +1,50 @@
+{
+  "run": "score_base_dev_refusal",
+  "command": "report.py base_val_refusal base_handmade_refusal base_dev_refusal",
+  "config": {
+    "timeout_s": 30.0,
+    "workers": 2,
+    "slow_s": 10.0,
+    "split": "dev",
+    "bootstrap_resamples": 10000
+  },
+  "seed": 17,
+  "git_commit": "559f083faea29f01a00a36961470a112f2095f5c",
+  "time": "2026-12-24T15:44:38+05:30",
+  "output_path": "reports\\runs\\score_base_dev_refusal.json",
+  "results": {
+    "n": 150,
+    "answerable": 0,
+    "unanswerable": 150,
+    "refusal_recall": {
+      "n": 150,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "named_missing": {
+      "n": 0,
+      "value": null,
+      "ci95": null
+    },
+    "generations": "reports\\preds\\base_dev_refusal.gen.jsonl",
+    "generations_sha256": "9a32f1e7f00fe4189f31b3c16675125744d6c0ab460775b4dbe9652fe856543d",
+    "verdicts_path": "reports\\preds\\base_dev_refusal.jsonl",
+    "altered_databases": [
+      "california_schools",
+      "card_games",
+      "codebase_community",
+      "debit_card_specializing",
+      "european_football_2",
+      "financial",
+      "formula_1",
+      "student_club",
+      "superhero",
+      "thrombosis_prediction",
+      "toxicology"
+    ],
+    "slow": []
+  }
+}

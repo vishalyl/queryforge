@@ -1,0 +1,72 @@
+{
+  "run": "score_sft-step-00145_val300",
+  "command": "report.py sft-step-00145_val300",
+  "config": {
+    "timeout_s": 30.0,
+    "workers": 2,
+    "slow_s": 10.0,
+    "split": "val",
+    "bootstrap_resamples": 10000
+  },
+  "seed": 17,
+  "git_commit": "802e769174ea46bd124a530c5d2b13ae0cfcd08b",
+  "time": "2026-12-25T01:15:57+05:30",
+  "output_path": "reports\\runs\\score_sft-step-00145_val300.json",
+  "results": {
+    "n": 300,
+    "answerable": 300,
+    "unanswerable": 0,
+    "ex": {
+      "n": 300,
+      "value": 31.666666666666668,
+      "ci95": [
+        26.33,
+        37.0
+      ]
+    },
+    "robust_ex": {
+      "n": 300,
+      "value": 26.333333333333332,
+      "ci95": [
+        21.33,
+        31.33
+      ]
+    },
+    "lucky_rate": 16.842105263157894,
+    "coverage": 97.89473684210526,
+    "by_difficulty": {},
+    "executable": {
+      "n": 300,
+      "value": 50.666666666666664,
+      "ci95": [
+        45.0,
+        56.33
+      ]
+    },
+    "false_refusals": {
+      "n": 300,
+      "value": 6.666666666666667,
+      "ci95": [
+        4.0,
+        9.67
+      ]
+    },
+    "statuses": {
+      "ok": 95,
+      "pred_error": 128,
+      "refused": 20,
+      "wrong": 57
+    },
+    "generations": "reports\\preds\\sft-step-00145_val300.gen.jsonl",
+    "generations_sha256": "76119ac388697801a2247ea4d53eeb5bafcf6b5e2cb5a2d7f7089ef5e4bf8602",
+    "verdicts_path": "reports\\preds\\sft-step-00145_val300.jsonl",
+    "altered_databases": [
+      "car_retails",
+      "hockey",
+      "mental_health_survey",
+      "olympics",
+      "university"
+    ],
+    "slow": []
+  }
+}

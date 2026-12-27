@@ -1,0 +1,2911 @@
+{
+ "items": [
+  {
+   "id": "dev-1020",
+   "database_id": "european_football_2",
+   "question": "Which player has the highest overall rating? Indicate the player's api id.",
+   "difficulty": "simple",
+   "evidence": "highest overall rating refers to MAX(overall_rating);",
+   "gold_sql": "SELECT player_api_id FROM Player_Attributes ORDER BY overall_rating DESC LIMIT 1",
+   "gold_result": {
+    "columns": [
+     {
+      "name": "player_api_id",
+      "type": "number"
+     }
+    ],
+    "rows": [
+     [
+      30981
+     ]
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "elapsed_ms": 43.3
+   },
+   "stages": [
+    {
+     "stage": "base",
+     "step": null,
+     "run_id": "base_dev",
+     "output": "SELECT T1.player_api_id FROM Player_Attributes AS T1 INNER JOIN Player AS T2 ON T1.player_api_id = T2.player_api_id ORDER BY T1.overall_rating DESC LIMIT 1",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 23,
+       "scope": 0,
+       "tables": [
+        "Player_Attributes"
+       ],
+       "columns": [
+        "Player_Attributes.player_api_id"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 24,
+       "end": 52,
+       "scope": 0,
+       "tables": [
+        "Player_Attributes"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 53,
+       "end": 115,
+       "scope": 0,
+       "tables": [
+        "Player",
+        "Player_Attributes"
+       ],
+       "columns": [
+        "Player_Attributes.player_api_id",
+        "Player.player_api_id"
+       ],
+       "edge_ids": [
+        "e0"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "order",
+       "start": 116,
+       "end": 147,
+       "scope": 0,
+       "tables": [
+        "Player_Attributes"
+       ],
+       "columns": [
+        "Player_Attributes.overall_rating"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c4",
+       "kind": "limit",
+       "start": 148,
+       "end": 155,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "player_api_id",
+        "type": "number"
+       }
+      ],
+      "rows": [
+       [
+        30981
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 80.18
+     },
+     "error": null,
+     "verdict": "correct",
+     "altered_result": null
+    },
+    {
+     "stage": "sft",
+     "step": null,
+     "run_id": "sft_dev",
+     "output": "SELECT T1.player_api_id FROM Player_Attributes AS T1 INNER JOIN Player AS T2 ON T1.player_api_id = T2.player_api_id ORDER BY T1.overall_rating DESC LIMIT 1",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 23,
+       "scope": 0,
+       "tables": [
+        "Player_Attributes"
+       ],
+       "columns": [
+        "Player_Attributes.player_api_id"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 24,
+       "end": 52,
+       "scope": 0,
+       "tables": [
+        "Player_Attributes"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 53,
+       "end": 115,
+       "scope": 0,
+       "tables": [
+        "Player",
+        "Player_Attributes"
+       ],
+       "columns": [
+        "Player_Attributes.player_api_id",
+        "Player.player_api_id"
+       ],
+       "edge_ids": [
+        "e0"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "order",
+       "start": 116,
+       "end": 147,
+       "scope": 0,
+       "tables": [
+        "Player_Attributes"
+       ],
+       "columns": [
+        "Player_Attributes.overall_rating"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c4",
+       "kind": "limit",
+       "start": 148,
+       "end": 155,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "player_api_id",
+        "type": "number"
+       }
+      ],
+      "rows": [
+       [
+        30981
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 71.07
+     },
+     "error": null,
+     "verdict": "correct",
+     "altered_result": null
+    },
+    {
+     "stage": "grpo",
+     "step": null,
+     "run_id": "grpo_dev",
+     "output": "SELECT T1.player_api_id FROM Player_Attributes AS T1 INNER JOIN Player AS T2 ON T1.player_api_id = T2.player_api_id ORDER BY T1.overall_rating DESC LIMIT 1",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 23,
+       "scope": 0,
+       "tables": [
+        "Player_Attributes"
+       ],
+       "columns": [
+        "Player_Attributes.player_api_id"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 24,
+       "end": 52,
+       "scope": 0,
+       "tables": [
+        "Player_Attributes"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 53,
+       "end": 115,
+       "scope": 0,
+       "tables": [
+        "Player",
+        "Player_Attributes"
+       ],
+       "columns": [
+        "Player_Attributes.player_api_id",
+        "Player.player_api_id"
+       ],
+       "edge_ids": [
+        "e0"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "order",
+       "start": 116,
+       "end": 147,
+       "scope": 0,
+       "tables": [
+        "Player_Attributes"
+       ],
+       "columns": [
+        "Player_Attributes.overall_rating"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c4",
+       "kind": "limit",
+       "start": 148,
+       "end": 155,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "player_api_id",
+        "type": "number"
+       }
+      ],
+      "rows": [
+       [
+        30981
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 85.83
+     },
+     "error": null,
+     "verdict": "correct",
+     "altered_result": null
+    }
+   ]
+  },
+  {
+   "id": "dev-1163",
+   "database_id": "thrombosis_prediction",
+   "question": "What was the age of the youngest patient when they initially arrived at the hospital?",
+   "difficulty": "simple",
+   "evidence": "age refers to SUBTRACT(YEAR(`First Date`),YEAR(Birthday))",
+   "gold_sql": "SELECT MIN(STRFTIME('%Y', `First Date`) - STRFTIME('%Y', Birthday)) FROM Patient",
+   "gold_result": {
+    "columns": [
+     {
+      "name": "MIN(STRFTIME('%Y', `First Date`) - STRFTIME('%Y', Birthday))",
+      "type": "number"
+     }
+    ],
+    "rows": [
+     [
+      -10
+     ]
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "elapsed_ms": 0.81
+   },
+   "stages": [
+    {
+     "stage": "base",
+     "step": null,
+     "run_id": "base_dev",
+     "output": "SELECT CAST(SUBTRACT(YEAR(T2.First Date), YEAR(T1.Birthday)) AS REAL) AS Age FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.Patient ID WHERE T2.First Date = (SELECT MIN(First Date) FROM Examination)",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 76,
+       "scope": 0,
+       "tables": [
+        "Examination",
+        "Patient"
+       ],
+       "columns": [
+        "Patient.Birthday"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 77,
+       "end": 95,
+       "scope": 0,
+       "tables": [
+        "Patient"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 96,
+       "end": 149,
+       "scope": 0,
+       "tables": [
+        "Examination",
+        "Patient"
+       ],
+       "columns": [
+        "Patient.ID"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c3",
+       "kind": "where",
+       "start": 150,
+       "end": 213,
+       "scope": 0,
+       "tables": [
+        "Examination"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c4",
+       "kind": "select",
+       "start": 173,
+       "end": 195,
+       "scope": 1,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c5",
+       "kind": "from",
+       "start": 196,
+       "end": 212,
+       "scope": 1,
+       "tables": [
+        "Examination"
+       ],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": null,
+     "error": "cannot parse the query: Expecting ). Line 1, Col: 39.\n  SELECT CAST(SUBTRACT(YEAR(T2.First \u001b[4mDate\u001b[0m), YEAR(T1.Birthday)) AS REAL) AS Age FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = ",
+     "verdict": "error",
+     "altered_result": null
+    },
+    {
+     "stage": "sft",
+     "step": null,
+     "run_id": "sft_dev",
+     "output": "SELECT T2.First Date - strftime('%Y', T1.Birthday) FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.ID ORDER BY T1.First Date ASC LIMIT 1",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 50,
+       "scope": 0,
+       "tables": [
+        "Examination",
+        "Patient"
+       ],
+       "columns": [
+        "Patient.Birthday"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 51,
+       "end": 69,
+       "scope": 0,
+       "tables": [
+        "Patient"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 70,
+       "end": 115,
+       "scope": 0,
+       "tables": [
+        "Examination",
+        "Patient"
+       ],
+       "columns": [
+        "Patient.ID",
+        "Examination.ID"
+       ],
+       "edge_ids": [
+        "e0"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "order",
+       "start": 116,
+       "end": 142,
+       "scope": 0,
+       "tables": [
+        "Patient"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c4",
+       "kind": "limit",
+       "start": 143,
+       "end": 150,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": null,
+     "error": "cannot parse the query: Invalid expression / Unexpected token. Line 1, Col: 22.\n  SELECT T2.First Date \u001b[4m-\u001b[0m strftime('%Y', T1.Birthday) FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = ",
+     "verdict": "error",
+     "altered_result": null
+    },
+    {
+     "stage": "grpo",
+     "step": null,
+     "run_id": "grpo_dev",
+     "output": "SELECT T2.First Date - strftime('%Y', T2.Birthday) FROM Patient AS T1 INNER JOIN Patient AS T2 ON T1.ID = T2.ID ORDER BY T2.First Date ASC LIMIT 1",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 50,
+       "scope": 0,
+       "tables": [
+        "Patient"
+       ],
+       "columns": [
+        "Patient.Birthday"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 51,
+       "end": 69,
+       "scope": 0,
+       "tables": [
+        "Patient"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 70,
+       "end": 111,
+       "scope": 0,
+       "tables": [
+        "Patient"
+       ],
+       "columns": [
+        "Patient.ID"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c3",
+       "kind": "order",
+       "start": 112,
+       "end": 138,
+       "scope": 0,
+       "tables": [
+        "Patient"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c4",
+       "kind": "limit",
+       "start": 139,
+       "end": 146,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": null,
+     "error": "cannot parse the query: Invalid expression / Unexpected token. Line 1, Col: 22.\n  SELECT T2.First Date \u001b[4m-\u001b[0m strftime('%Y', T2.Birthday) FROM Patient AS T1 INNER JOIN Patient AS T2 ON T1.ID = T2.I",
+     "verdict": "error",
+     "altered_result": null
+    }
+   ]
+  },
+  {
+   "id": "dev-628",
+   "database_id": "codebase_community",
+   "question": "Which users have the highest number of views?",
+   "difficulty": "simple",
+   "evidence": "users have the highest number of views refer to DisplayName where MAX(Views);",
+   "gold_sql": "SELECT Id, DisplayName FROM users WHERE Views = ( SELECT MAX(Views) FROM users )",
+   "gold_result": {
+    "columns": [
+     {
+      "name": "Id",
+      "type": "number"
+     },
+     {
+      "name": "DisplayName",
+      "type": "text"
+     }
+    ],
+    "rows": [
+     [
+      919,
+      "whuber"
+     ]
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "elapsed_ms": 13.6
+   },
+   "stages": [
+    {
+     "stage": "base",
+     "step": null,
+     "run_id": "base_dev",
+     "output": "SELECT T1.DisplayName FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId ORDER BY T2.Views DESC LIMIT 1",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 21,
+       "scope": 0,
+       "tables": [
+        "users"
+       ],
+       "columns": [
+        "users.DisplayName"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 22,
+       "end": 38,
+       "scope": 0,
+       "tables": [
+        "users"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 39,
+       "end": 87,
+       "scope": 0,
+       "tables": [
+        "posts",
+        "users"
+       ],
+       "columns": [
+        "users.Id",
+        "posts.OwnerUserId"
+       ],
+       "edge_ids": [
+        "e8"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "order",
+       "start": 88,
+       "end": 110,
+       "scope": 0,
+       "tables": [
+        "posts"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c4",
+       "kind": "limit",
+       "start": 111,
+       "end": 118,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": null,
+     "error": "no such column: T2.Views",
+     "verdict": "error",
+     "altered_result": null
+    },
+    {
+     "stage": "sft",
+     "step": null,
+     "run_id": "sft_dev",
+     "output": "SELECT DisplayName FROM users ORDER BY Views DESC LIMIT 1",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 18,
+       "scope": 0,
+       "tables": [
+        "users"
+       ],
+       "columns": [
+        "users.DisplayName"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 19,
+       "end": 29,
+       "scope": 0,
+       "tables": [
+        "users"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "order",
+       "start": 30,
+       "end": 49,
+       "scope": 0,
+       "tables": [
+        "users"
+       ],
+       "columns": [
+        "users.Views"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c3",
+       "kind": "limit",
+       "start": 50,
+       "end": 57,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "DisplayName",
+        "type": "text"
+       }
+      ],
+      "rows": [
+       [
+        "whuber"
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 6.95
+     },
+     "error": null,
+     "verdict": "wrong",
+     "altered_result": null
+    },
+    {
+     "stage": "grpo",
+     "step": null,
+     "run_id": "grpo_dev",
+     "output": "SELECT DisplayName FROM users ORDER BY Views DESC LIMIT 1",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 18,
+       "scope": 0,
+       "tables": [
+        "users"
+       ],
+       "columns": [
+        "users.DisplayName"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 19,
+       "end": 29,
+       "scope": 0,
+       "tables": [
+        "users"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "order",
+       "start": 30,
+       "end": 49,
+       "scope": 0,
+       "tables": [
+        "users"
+       ],
+       "columns": [
+        "users.Views"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c3",
+       "kind": "limit",
+       "start": 50,
+       "end": 57,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "DisplayName",
+        "type": "text"
+       }
+      ],
+      "rows": [
+       [
+        "whuber"
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 8.83
+     },
+     "error": null,
+     "verdict": "wrong",
+     "altered_result": null
+    }
+   ]
+  },
+  {
+   "id": "dev-374",
+   "database_id": "card_games",
+   "question": "How many black border cards are only available on mtgo?",
+   "difficulty": "simple",
+   "evidence": "black border card refers to borderColor = black; available on mtgo refers to availability = mtgo;\n\nadd quotes for string = 'black' and = 'mtgo'",
+   "gold_sql": "SELECT COUNT(id) FROM cards WHERE availability = 'mtgo' AND borderColor = 'black'",
+   "gold_result": {
+    "columns": [
+     {
+      "name": "COUNT(id)",
+      "type": "number"
+     }
+    ],
+    "rows": [
+     [
+      3697
+     ]
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "elapsed_ms": 60.18
+   },
+   "stages": [
+    {
+     "stage": "base",
+     "step": null,
+     "run_id": "base_dev",
+     "output": "SELECT COUNT(*) FROM cards WHERE borderColor = 'black' AND availability = 'mtgo'",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 15,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 16,
+       "end": 26,
+       "scope": 0,
+       "tables": [
+        "cards"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "where",
+       "start": 27,
+       "end": 80,
+       "scope": 0,
+       "tables": [
+        "cards"
+       ],
+       "columns": [
+        "cards.borderColor",
+        "cards.availability"
+       ],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "COUNT(*)",
+        "type": "number"
+       }
+      ],
+      "rows": [
+       [
+        3697
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 46.41
+     },
+     "error": null,
+     "verdict": "correct",
+     "altered_result": null
+    },
+    {
+     "stage": "sft",
+     "step": null,
+     "run_id": "sft_dev",
+     "output": "SELECT COUNT(*) FROM cards WHERE borderColor = 'black' AND availability = 'mtgo'",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 15,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 16,
+       "end": 26,
+       "scope": 0,
+       "tables": [
+        "cards"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "where",
+       "start": 27,
+       "end": 80,
+       "scope": 0,
+       "tables": [
+        "cards"
+       ],
+       "columns": [
+        "cards.borderColor",
+        "cards.availability"
+       ],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "COUNT(*)",
+        "type": "number"
+       }
+      ],
+      "rows": [
+       [
+        3697
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 46.2
+     },
+     "error": null,
+     "verdict": "correct",
+     "altered_result": null
+    },
+    {
+     "stage": "grpo",
+     "step": null,
+     "run_id": "grpo_dev",
+     "output": "SELECT COUNT(*) FROM cards WHERE borderColor = 'black' AND availability = 'mtgo'",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 15,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 16,
+       "end": 26,
+       "scope": 0,
+       "tables": [
+        "cards"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "where",
+       "start": 27,
+       "end": 80,
+       "scope": 0,
+       "tables": [
+        "cards"
+       ],
+       "columns": [
+        "cards.borderColor",
+        "cards.availability"
+       ],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "COUNT(*)",
+        "type": "number"
+       }
+      ],
+      "rows": [
+       [
+        3697
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 46.1
+     },
+     "error": null,
+     "verdict": "correct",
+     "altered_result": null
+    }
+   ]
+  },
+  {
+   "id": "dev-488",
+   "database_id": "card_games",
+   "question": "What's the code for the set which was released on 2017/7/14?",
+   "difficulty": "simple",
+   "evidence": "released on 2017/7/14 refers to releaseDate = '2017-07-14'",
+   "gold_sql": "SELECT code FROM sets WHERE releaseDate = '2017-07-14' GROUP BY releaseDate, code",
+   "gold_result": {
+    "columns": [
+     {
+      "name": "code",
+      "type": "text"
+     }
+    ],
+    "rows": [
+     [
+      "HOU"
+     ],
+     [
+      "PHOU"
+     ]
+    ],
+    "row_count": 2,
+    "truncated": false,
+    "elapsed_ms": 0.67
+   },
+   "stages": [
+    {
+     "stage": "base",
+     "step": null,
+     "run_id": "base_dev",
+     "output": "SELECT T1.code FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.id = T2.setCode WHERE T2.translation = 'English' AND T1.releaseDate = '2017-07-14'",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 14,
+       "scope": 0,
+       "tables": [
+        "sets"
+       ],
+       "columns": [
+        "sets.code"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 15,
+       "end": 30,
+       "scope": 0,
+       "tables": [
+        "sets"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 31,
+       "end": 86,
+       "scope": 0,
+       "tables": [
+        "set_translations",
+        "sets"
+       ],
+       "columns": [
+        "sets.id",
+        "set_translations.setCode"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c3",
+       "kind": "where",
+       "start": 87,
+       "end": 153,
+       "scope": 0,
+       "tables": [
+        "set_translations",
+        "sets"
+       ],
+       "columns": [
+        "set_translations.translation",
+        "sets.releaseDate"
+       ],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "code",
+        "type": "null"
+       }
+      ],
+      "rows": [],
+      "row_count": 0,
+      "truncated": false,
+      "elapsed_ms": 0.53
+     },
+     "error": null,
+     "verdict": "wrong",
+     "altered_result": null
+    },
+    {
+     "stage": "sft",
+     "step": null,
+     "run_id": "sft_dev",
+     "output": "SELECT code FROM sets WHERE releaseDate = '2017-07-14'",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 11,
+       "scope": 0,
+       "tables": [
+        "sets"
+       ],
+       "columns": [
+        "sets.code"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 12,
+       "end": 21,
+       "scope": 0,
+       "tables": [
+        "sets"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "where",
+       "start": 22,
+       "end": 54,
+       "scope": 0,
+       "tables": [
+        "sets"
+       ],
+       "columns": [
+        "sets.releaseDate"
+       ],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "code",
+        "type": "text"
+       }
+      ],
+      "rows": [
+       [
+        "HOU"
+       ],
+       [
+        "PHOU"
+       ]
+      ],
+      "row_count": 2,
+      "truncated": false,
+      "elapsed_ms": 0.63
+     },
+     "error": null,
+     "verdict": "correct",
+     "altered_result": null
+    },
+    {
+     "stage": "grpo",
+     "step": null,
+     "run_id": "grpo_dev",
+     "output": "SELECT code FROM sets WHERE releaseDate = '2017-07-14'",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 11,
+       "scope": 0,
+       "tables": [
+        "sets"
+       ],
+       "columns": [
+        "sets.code"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 12,
+       "end": 21,
+       "scope": 0,
+       "tables": [
+        "sets"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "where",
+       "start": 22,
+       "end": 54,
+       "scope": 0,
+       "tables": [
+        "sets"
+       ],
+       "columns": [
+        "sets.releaseDate"
+       ],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "code",
+        "type": "text"
+       }
+      ],
+      "rows": [
+       [
+        "HOU"
+       ],
+       [
+        "PHOU"
+       ]
+      ],
+      "row_count": 2,
+      "truncated": false,
+      "elapsed_ms": 0.85
+     },
+     "error": null,
+     "verdict": "correct",
+     "altered_result": null
+    }
+   ]
+  },
+  {
+   "id": "dev-643",
+   "database_id": "codebase_community",
+   "question": "What are the display names and ages of user who got the highest in views?",
+   "difficulty": "simple",
+   "evidence": "the highest in views refers to MAX(Views);",
+   "gold_sql": "SELECT DisplayName, Age FROM users WHERE Views = ( SELECT MAX(Views) FROM users )",
+   "gold_result": {
+    "columns": [
+     {
+      "name": "DisplayName",
+      "type": "text"
+     },
+     {
+      "name": "Age",
+      "type": "number"
+     }
+    ],
+    "rows": [
+     [
+      "whuber",
+      14
+     ]
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "elapsed_ms": 13.14
+   },
+   "stages": [
+    {
+     "stage": "base",
+     "step": null,
+     "run_id": "base_dev",
+     "output": "SELECT T1.DisplayName, T2.Age FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId ORDER BY T2.Views DESC LIMIT 1",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 29,
+       "scope": 0,
+       "tables": [
+        "users",
+        "posts"
+       ],
+       "columns": [
+        "users.DisplayName"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 30,
+       "end": 46,
+       "scope": 0,
+       "tables": [
+        "users"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 47,
+       "end": 95,
+       "scope": 0,
+       "tables": [
+        "posts",
+        "users"
+       ],
+       "columns": [
+        "users.Id",
+        "posts.OwnerUserId"
+       ],
+       "edge_ids": [
+        "e8"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "order",
+       "start": 96,
+       "end": 118,
+       "scope": 0,
+       "tables": [
+        "posts"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c4",
+       "kind": "limit",
+       "start": 119,
+       "end": 126,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": null,
+     "error": "no such column: T2.Age",
+     "verdict": "error",
+     "altered_result": null
+    },
+    {
+     "stage": "sft",
+     "step": null,
+     "run_id": "sft_dev",
+     "output": "SELECT DisplayName, Age FROM users ORDER BY Views DESC LIMIT 1",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 23,
+       "scope": 0,
+       "tables": [
+        "users"
+       ],
+       "columns": [
+        "users.DisplayName",
+        "users.Age"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 24,
+       "end": 34,
+       "scope": 0,
+       "tables": [
+        "users"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "order",
+       "start": 35,
+       "end": 54,
+       "scope": 0,
+       "tables": [
+        "users"
+       ],
+       "columns": [
+        "users.Views"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c3",
+       "kind": "limit",
+       "start": 55,
+       "end": 62,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "DisplayName",
+        "type": "text"
+       },
+       {
+        "name": "Age",
+        "type": "number"
+       }
+      ],
+      "rows": [
+       [
+        "whuber",
+        14
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 7.88
+     },
+     "error": null,
+     "verdict": "correct",
+     "altered_result": null
+    },
+    {
+     "stage": "grpo",
+     "step": null,
+     "run_id": "grpo_dev",
+     "output": "SELECT DisplayName, Age FROM users ORDER BY Views DESC LIMIT 1",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 23,
+       "scope": 0,
+       "tables": [
+        "users"
+       ],
+       "columns": [
+        "users.DisplayName",
+        "users.Age"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 24,
+       "end": 34,
+       "scope": 0,
+       "tables": [
+        "users"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "order",
+       "start": 35,
+       "end": 54,
+       "scope": 0,
+       "tables": [
+        "users"
+       ],
+       "columns": [
+        "users.Views"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c3",
+       "kind": "limit",
+       "start": 55,
+       "end": 62,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "DisplayName",
+        "type": "text"
+       },
+       {
+        "name": "Age",
+        "type": "number"
+       }
+      ],
+      "rows": [
+       [
+        "whuber",
+        14
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 7.88
+     },
+     "error": null,
+     "verdict": "correct",
+     "altered_result": null
+    }
+   ]
+  },
+  {
+   "id": "dev-86",
+   "database_id": "california_schools",
+   "question": "What is the administrator's last name that oversees the school with Charter number 40? Indicate the district, the county where the school is situated, and the name of the school.",
+   "difficulty": "simple",
+   "evidence": "",
+   "gold_sql": "SELECT AdmLName1, District, County, School FROM schools WHERE CharterNum = '0040'",
+   "gold_result": {
+    "columns": [
+     {
+      "name": "AdmLName1",
+      "type": "text"
+     },
+     {
+      "name": "District",
+      "type": "text"
+     },
+     {
+      "name": "County",
+      "type": "text"
+     },
+     {
+      "name": "School",
+      "type": "text"
+     }
+    ],
+    "rows": [
+     [
+      "Aguilar",
+      "San Francisco Unified",
+      "San Francisco",
+      "Creative Arts Charter"
+     ]
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "elapsed_ms": 7.72
+   },
+   "stages": [
+    {
+     "stage": "base",
+     "step": null,
+     "run_id": "base_dev",
+     "output": "SELECT T2.AdmLName2 FROM schools AS T1 INNER JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T1.CharterNum = '40'",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 19,
+       "scope": 0,
+       "tables": [
+        "frpm"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 20,
+       "end": 38,
+       "scope": 0,
+       "tables": [
+        "schools"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 39,
+       "end": 87,
+       "scope": 0,
+       "tables": [
+        "frpm",
+        "schools"
+       ],
+       "columns": [
+        "schools.CDSCode",
+        "frpm.CDSCode"
+       ],
+       "edge_ids": [
+        "e0"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "where",
+       "start": 88,
+       "end": 114,
+       "scope": 0,
+       "tables": [
+        "schools"
+       ],
+       "columns": [
+        "schools.CharterNum"
+       ],
+       "edge_ids": []
+      }
+     ],
+     "result": null,
+     "error": "no such column: T2.AdmLName2",
+     "verdict": "error",
+     "altered_result": null
+    },
+    {
+     "stage": "sft",
+     "step": null,
+     "run_id": "sft_dev",
+     "output": "SELECT T2.District, T2.County, T2.School FROM schools AS T1 INNER JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.CharterSchoolNumber = '40'",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 40,
+       "scope": 0,
+       "tables": [
+        "frpm"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 41,
+       "end": 59,
+       "scope": 0,
+       "tables": [
+        "schools"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 60,
+       "end": 108,
+       "scope": 0,
+       "tables": [
+        "frpm",
+        "schools"
+       ],
+       "columns": [
+        "schools.CDSCode",
+        "frpm.CDSCode"
+       ],
+       "edge_ids": [
+        "e0"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "where",
+       "start": 109,
+       "end": 144,
+       "scope": 0,
+       "tables": [
+        "frpm"
+       ],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": null,
+     "error": "no such column: T2.District",
+     "verdict": "error",
+     "altered_result": null
+    },
+    {
+     "stage": "grpo",
+     "step": null,
+     "run_id": "grpo_dev",
+     "output": "SELECT T2.District, T2.County, T2.School FROM schools AS T1 INNER JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.CharterSchoolNumber = '40'",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 40,
+       "scope": 0,
+       "tables": [
+        "frpm"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 41,
+       "end": 59,
+       "scope": 0,
+       "tables": [
+        "schools"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 60,
+       "end": 108,
+       "scope": 0,
+       "tables": [
+        "frpm",
+        "schools"
+       ],
+       "columns": [
+        "schools.CDSCode",
+        "frpm.CDSCode"
+       ],
+       "edge_ids": [
+        "e0"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "where",
+       "start": 109,
+       "end": 144,
+       "scope": 0,
+       "tables": [
+        "frpm"
+       ],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": null,
+     "error": "no such column: T2.District",
+     "verdict": "error",
+     "altered_result": null
+    }
+   ]
+  },
+  {
+   "id": "dev-559",
+   "database_id": "codebase_community",
+   "question": "Indicate the creation date of the maximum number of votes.",
+   "difficulty": "simple",
+   "evidence": "the creation date of the maximum number of votes refers to CreationDate where Max(Count(Id))",
+   "gold_sql": "SELECT CreationDate FROM votes GROUP BY CreationDate ORDER BY COUNT(Id) DESC LIMIT 1",
+   "gold_result": {
+    "columns": [
+     {
+      "name": "CreationDate",
+      "type": "date"
+     }
+    ],
+    "rows": [
+     [
+      "2010-07-20"
+     ]
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "elapsed_ms": 9.42
+   },
+   "stages": [
+    {
+     "stage": "base",
+     "step": null,
+     "run_id": "base_dev",
+     "output": "SELECT T1.CreationDate FROM votes AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id GROUP BY T1.PostId ORDER BY COUNT(T1.Id) DESC LIMIT 1",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 22,
+       "scope": 0,
+       "tables": [
+        "votes"
+       ],
+       "columns": [
+        "votes.CreationDate"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 23,
+       "end": 39,
+       "scope": 0,
+       "tables": [
+        "votes"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 40,
+       "end": 83,
+       "scope": 0,
+       "tables": [
+        "posts",
+        "votes"
+       ],
+       "columns": [
+        "votes.PostId",
+        "posts.Id"
+       ],
+       "edge_ids": [
+        "e12"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "group",
+       "start": 84,
+       "end": 102,
+       "scope": 0,
+       "tables": [
+        "votes"
+       ],
+       "columns": [
+        "votes.PostId"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c4",
+       "kind": "order",
+       "start": 103,
+       "end": 129,
+       "scope": 0,
+       "tables": [
+        "votes"
+       ],
+       "columns": [
+        "votes.Id"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c5",
+       "kind": "limit",
+       "start": 130,
+       "end": 137,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "CreationDate",
+        "type": "date"
+       }
+      ],
+      "rows": [
+       [
+        "2011-02-14"
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 18.53
+     },
+     "error": null,
+     "verdict": "wrong",
+     "altered_result": null
+    },
+    {
+     "stage": "sft",
+     "step": null,
+     "run_id": "sft_dev",
+     "output": "SELECT T1.CreationDate FROM votes AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id GROUP BY T1.CreationDate ORDER BY COUNT(T1.Id) DESC LIMIT 1",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 22,
+       "scope": 0,
+       "tables": [
+        "votes"
+       ],
+       "columns": [
+        "votes.CreationDate"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 23,
+       "end": 39,
+       "scope": 0,
+       "tables": [
+        "votes"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 40,
+       "end": 83,
+       "scope": 0,
+       "tables": [
+        "posts",
+        "votes"
+       ],
+       "columns": [
+        "votes.PostId",
+        "posts.Id"
+       ],
+       "edge_ids": [
+        "e12"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "group",
+       "start": 84,
+       "end": 108,
+       "scope": 0,
+       "tables": [
+        "votes"
+       ],
+       "columns": [
+        "votes.CreationDate"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c4",
+       "kind": "order",
+       "start": 109,
+       "end": 135,
+       "scope": 0,
+       "tables": [
+        "votes"
+       ],
+       "columns": [
+        "votes.Id"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c5",
+       "kind": "limit",
+       "start": 136,
+       "end": 143,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "CreationDate",
+        "type": "date"
+       }
+      ],
+      "rows": [
+       [
+        "2010-07-20"
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 16.99
+     },
+     "error": null,
+     "verdict": "correct",
+     "altered_result": null
+    },
+    {
+     "stage": "grpo",
+     "step": null,
+     "run_id": "grpo_dev",
+     "output": "SELECT T1.CreationDate FROM votes AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id GROUP BY T1.CreationDate ORDER BY COUNT(T1.Id) DESC LIMIT 1",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 22,
+       "scope": 0,
+       "tables": [
+        "votes"
+       ],
+       "columns": [
+        "votes.CreationDate"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 23,
+       "end": 39,
+       "scope": 0,
+       "tables": [
+        "votes"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 40,
+       "end": 83,
+       "scope": 0,
+       "tables": [
+        "posts",
+        "votes"
+       ],
+       "columns": [
+        "votes.PostId",
+        "posts.Id"
+       ],
+       "edge_ids": [
+        "e12"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "group",
+       "start": 84,
+       "end": 108,
+       "scope": 0,
+       "tables": [
+        "votes"
+       ],
+       "columns": [
+        "votes.CreationDate"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c4",
+       "kind": "order",
+       "start": 109,
+       "end": 135,
+       "scope": 0,
+       "tables": [
+        "votes"
+       ],
+       "columns": [
+        "votes.Id"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c5",
+       "kind": "limit",
+       "start": 136,
+       "end": 143,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "CreationDate",
+        "type": "date"
+       }
+      ],
+      "rows": [
+       [
+        "2010-07-20"
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 16.75
+     },
+     "error": null,
+     "verdict": "correct",
+     "altered_result": null
+    }
+   ]
+  },
+  {
+   "id": "dev-591",
+   "database_id": "codebase_community",
+   "question": "How many users are awarded with supporter badge during year 2011?",
+   "difficulty": "simple",
+   "evidence": "\"Supporter\" is the Name of badge; in year 2011 refers to year(Date) = 2011",
+   "gold_sql": "SELECT COUNT(Id) FROM badges WHERE STRFTIME('%Y', Date) = '2011' AND Name = 'Supporter'",
+   "gold_result": {
+    "columns": [
+     {
+      "name": "COUNT(Id)",
+      "type": "number"
+     }
+    ],
+    "rows": [
+     [
+      1232
+     ]
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "elapsed_ms": 19.83
+   },
+   "stages": [
+    {
+     "stage": "base",
+     "step": null,
+     "run_id": "base_dev",
+     "output": "SELECT COUNT(T1.UserId) FROM badges AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE T1.Name = 'Supporter' AND YEAR(T1.Date) = 2011",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 23,
+       "scope": 0,
+       "tables": [
+        "badges"
+       ],
+       "columns": [
+        "badges.UserId"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 24,
+       "end": 41,
+       "scope": 0,
+       "tables": [
+        "badges"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 42,
+       "end": 85,
+       "scope": 0,
+       "tables": [
+        "users",
+        "badges"
+       ],
+       "columns": [
+        "badges.UserId",
+        "users.Id"
+       ],
+       "edge_ids": [
+        "e0"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "where",
+       "start": 86,
+       "end": 138,
+       "scope": 0,
+       "tables": [
+        "badges"
+       ],
+       "columns": [
+        "badges.Name",
+        "badges.Date"
+       ],
+       "edge_ids": []
+      }
+     ],
+     "result": null,
+     "error": "no such function: YEAR",
+     "verdict": "error",
+     "altered_result": null
+    },
+    {
+     "stage": "sft",
+     "step": null,
+     "run_id": "sft_dev",
+     "output": "SELECT COUNT(T1.Name) FROM badges AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE STRFTIME('%Y', T1.Date) = '2011' AND T1.Name = 'Supporter'",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 21,
+       "scope": 0,
+       "tables": [
+        "badges"
+       ],
+       "columns": [
+        "badges.Name"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 22,
+       "end": 39,
+       "scope": 0,
+       "tables": [
+        "badges"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 40,
+       "end": 83,
+       "scope": 0,
+       "tables": [
+        "users",
+        "badges"
+       ],
+       "columns": [
+        "badges.UserId",
+        "users.Id"
+       ],
+       "edge_ids": [
+        "e0"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "where",
+       "start": 84,
+       "end": 148,
+       "scope": 0,
+       "tables": [
+        "badges"
+       ],
+       "columns": [
+        "badges.Date",
+        "badges.Name"
+       ],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "COUNT(T1.Name)",
+        "type": "number"
+       }
+      ],
+      "rows": [
+       [
+        1232
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 20.23
+     },
+     "error": null,
+     "verdict": "correct",
+     "altered_result": null
+    },
+    {
+     "stage": "grpo",
+     "step": null,
+     "run_id": "grpo_dev",
+     "output": "SELECT COUNT(T1.Name) FROM badges AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE STRFTIME('%Y', T1.Date) = '2011' AND T1.Name = 'Supporter'",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 21,
+       "scope": 0,
+       "tables": [
+        "badges"
+       ],
+       "columns": [
+        "badges.Name"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 22,
+       "end": 39,
+       "scope": 0,
+       "tables": [
+        "badges"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 40,
+       "end": 83,
+       "scope": 0,
+       "tables": [
+        "users",
+        "badges"
+       ],
+       "columns": [
+        "badges.UserId",
+        "users.Id"
+       ],
+       "edge_ids": [
+        "e0"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "where",
+       "start": 84,
+       "end": 148,
+       "scope": 0,
+       "tables": [
+        "badges"
+       ],
+       "columns": [
+        "badges.Date",
+        "badges.Name"
+       ],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "COUNT(T1.Name)",
+        "type": "number"
+       }
+      ],
+      "rows": [
+       [
+        1232
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 19.76
+     },
+     "error": null,
+     "verdict": "correct",
+     "altered_result": null
+    }
+   ]
+  },
+  {
+   "id": "dev-333",
+   "database_id": "toxicology",
+   "question": "In the molecule TR008, how many carbons are present?",
+   "difficulty": "simple",
+   "evidence": "carbon refers to element = 'c'",
+   "gold_sql": "SELECT COUNT(T.atom_id) FROM atom AS T WHERE T.molecule_id = 'TR008' AND T.element = 'c'",
+   "gold_result": {
+    "columns": [
+     {
+      "name": "COUNT(T.atom_id)",
+      "type": "number"
+     }
+    ],
+    "rows": [
+     [
+      10
+     ]
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "elapsed_ms": 0.75
+   },
+   "stages": [
+    {
+     "stage": "base",
+     "step": null,
+     "run_id": "base_dev",
+     "output": "SELECT COUNT(atom_id) FROM atom WHERE element = 'c' AND molecule_id = 'TR008'",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 21,
+       "scope": 0,
+       "tables": [
+        "atom"
+       ],
+       "columns": [
+        "atom.atom_id"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 22,
+       "end": 31,
+       "scope": 0,
+       "tables": [
+        "atom"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "where",
+       "start": 32,
+       "end": 77,
+       "scope": 0,
+       "tables": [
+        "atom"
+       ],
+       "columns": [
+        "atom.element",
+        "atom.molecule_id"
+       ],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "COUNT(atom_id)",
+        "type": "number"
+       }
+      ],
+      "rows": [
+       [
+        10
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 0.73
+     },
+     "error": null,
+     "verdict": "correct",
+     "altered_result": null
+    },
+    {
+     "stage": "sft",
+     "step": null,
+     "run_id": "sft_dev",
+     "output": "SELECT COUNT(T1.atom_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = 'TR008' AND T1.element = 'c'",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 24,
+       "scope": 0,
+       "tables": [
+        "atom"
+       ],
+       "columns": [
+        "atom.atom_id"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 25,
+       "end": 40,
+       "scope": 0,
+       "tables": [
+        "atom"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 41,
+       "end": 101,
+       "scope": 0,
+       "tables": [
+        "molecule",
+        "atom"
+       ],
+       "columns": [
+        "atom.molecule_id",
+        "molecule.molecule_id"
+       ],
+       "edge_ids": [
+        "e0"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "where",
+       "start": 102,
+       "end": 147,
+       "scope": 0,
+       "tables": [
+        "molecule",
+        "atom"
+       ],
+       "columns": [
+        "molecule.label",
+        "atom.element"
+       ],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "COUNT(T1.atom_id)",
+        "type": "number"
+       }
+      ],
+      "rows": [
+       [
+        0
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 1.8
+     },
+     "error": null,
+     "verdict": "wrong",
+     "altered_result": null
+    },
+    {
+     "stage": "grpo",
+     "step": null,
+     "run_id": "grpo_dev",
+     "output": "SELECT COUNT(T1.atom_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = 'TR008' AND T1.element = 'c'",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 24,
+       "scope": 0,
+       "tables": [
+        "atom"
+       ],
+       "columns": [
+        "atom.atom_id"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 25,
+       "end": 40,
+       "scope": 0,
+       "tables": [
+        "atom"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 41,
+       "end": 101,
+       "scope": 0,
+       "tables": [
+        "molecule",
+        "atom"
+       ],
+       "columns": [
+        "atom.molecule_id",
+        "molecule.molecule_id"
+       ],
+       "edge_ids": [
+        "e0"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "where",
+       "start": 102,
+       "end": 147,
+       "scope": 0,
+       "tables": [
+        "molecule",
+        "atom"
+       ],
+       "columns": [
+        "molecule.label",
+        "atom.element"
+       ],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "COUNT(T1.atom_id)",
+        "type": "number"
+       }
+      ],
+      "rows": [
+       [
+        0
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 1.12
+     },
+     "error": null,
+     "verdict": "wrong",
+     "altered_result": null
+    }
+   ]
+  },
+  {
+   "id": "dev-101",
+   "database_id": "financial",
+   "question": "List out the accounts who have the earliest trading date in 1995 ?",
+   "difficulty": "simple",
+   "evidence": "",
+   "gold_sql": "SELECT account_id FROM trans WHERE STRFTIME('%Y', date) = '1995' ORDER BY date ASC LIMIT 1",
+   "gold_result": {
+    "columns": [
+     {
+      "name": "account_id",
+      "type": "number"
+     }
+    ],
+    "rows": [
+     [
+      9
+     ]
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "elapsed_ms": 262.28
+   },
+   "stages": [
+    {
+     "stage": "base",
+     "step": null,
+     "run_id": "base_dev",
+     "output": "SELECT T1.account_id FROM account AS T1 INNER JOIN trans AS T2 ON T1.account_id = T2.account_id WHERE strftime('%Y', T2.date) = '1995' ORDER BY T2.date ASC LIMIT 1",
+     "refused": false,
+     "clauses": [
+      {
+       "id": "c0",
+       "kind": "select",
+       "start": 0,
+       "end": 20,
+       "scope": 0,
+       "tables": [
+        "account"
+       ],
+       "columns": [
+        "account.account_id"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c1",
+       "kind": "from",
+       "start": 21,
+       "end": 39,
+       "scope": 0,
+       "tables": [
+        "account"
+       ],
+       "columns": [],
+       "edge_ids": []
+      },
+      {
+       "id": "c2",
+       "kind": "join",
+       "start": 40,
+       "end": 95,
+       "scope": 0,
+       "tables": [
+        "trans",
+        "account"
+       ],
+       "columns": [
+        "account.account_id",
+        "trans.account_id"
+       ],
+       "edge_ids": [
+        "e7"
+       ]
+      },
+      {
+       "id": "c3",
+       "kind": "where",
+       "start": 96,
+       "end": 134,
+       "scope": 0,
+       "tables": [
+        "trans"
+       ],
+       "columns": [
+        "trans.date"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c4",
+       "kind": "order",
+       "start": 135,
+       "end": 155,
+       "scope": 0,
+       "tables": [
+        "trans"
+       ],
+       "columns": [
+        "trans.date"
+       ],
+       "edge_ids": []
+      },
+      {
+       "id": "c5",
+       "kind": "limit",
+       "start": 156,
+       "end": 163,
+       "scope": 0,
+       "tables": [],
+       "columns": [],
+       "edge_ids": []
+      }
+     ],
+     "result": {
+      "columns": [
+       {
+        "name": "account_id",
+        "type": "number"
+       }
+      ],
+      "rows": [
+       [
+        9
+       ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "elapsed_ms": 261.44
+     },
+     "error": null,
+     "verdict": "correct",
+     "altered_result": null
+    },
+    {
+     "stage": "sft",
+     "step": null,
+     "run_id": "sft_dev",
+     "output": "CANNOT_ANSWER: trade",
+     "refused": true,
+     "clauses": [],
+     "result": null,
+     "error": null,
+     "verdict": "refused",
+     "altered_result": null
+    },
+    {
+     "stage": "grpo",
+     "step": null,
+     "run_id": "grpo_dev",
+     "output": "CANNOT_ANSWER: trade",
+     "refused": true,
+     "clauses": [],
+     "result": null,
+     "error": null,
+     "verdict": "refused",
+     "altered_result": null
+    }
+   ]
+  }
+ ],
+ "selection": "chosen to show each outcome, not a representative sample"
+}

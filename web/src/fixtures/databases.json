@@ -1,0 +1,1 @@
+{"_label":"DEVELOPMENT FIXTURE: SQL written by hand, every value read from BIRD formula_1. Not model output.","databases":[{"id":"formula_1","title":"Formula 1","source":"bird-dev","tables":13,"rows":514287,"bytes":22360064,"expires_at":null}]}

@@ -1,0 +1,31 @@
+{
+  "run": "gen_base_val_refusal",
+  "command": "generate.py --stage base --sets demo val_refusal handmade_refusal dev_refusal dev",
+  "config": {
+    "precision": "bf16",
+    "batch_size": 32,
+    "batch_tokens": 36000,
+    "max_new_tokens": 192,
+    "model": {
+      "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+      "quantization": "nf4",
+      "attn_implementation": "sdpa"
+    },
+    "adapter": ""
+  },
+  "seed": 17,
+  "git_commit": "d89bf8f2703a8c7ef39fb4f058b2a28d61fa8855",
+  "time": "2026-12-24T15:19:59+05:30",
+  "output_path": "reports\\runs\\gen_base_val_refusal.json",
+  "results": {
+    "generated": 100,
+    "seconds": 71.9,
+    "new_tokens": 6138,
+    "outputs": "reports\\preds\\base_val_refusal.gen.jsonl",
+    "n": 100,
+    "prompt_config": "prompt",
+    "prompt_hash": "8196df684770f44cebda2daf7a9d9e81f95e9a6cb2cb032cbf5052f8429f4fed",
+    "trimmed_prompts": 19
+  }
+}

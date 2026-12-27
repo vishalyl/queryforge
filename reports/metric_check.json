@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "passing_gold_versions": [
+    "mini_dev_2025-07-04"
+  ],
+  "tolerance": 1.0,
+  "scores": {
+    "mini_dev_2025-07-04": {
+      "gpt-4": {
+        "ex": 47.6,
+        "published": 47.8,
+        "correct": 238,
+        "n": 500,
+        "timeouts": 2,
+        "rerun_alone": 6
+      },
+      "gpt-35-turbo": {
+        "ex": 37.6,
+        "published": 38.0,
+        "correct": 188,
+        "n": 500,
+        "timeouts": 3,
+        "rerun_alone": 4
+      }
+    },
+    "dev_20240627": {
+      "gpt-4": {
+        "ex": 46.6,
+        "published": 47.8,
+        "correct": 233,
+        "n": 500,
+        "timeouts": 2,
+        "rerun_alone": 3
+      },
+      "gpt-35-turbo": {
+        "ex": 37.4,
+        "published": 38.0,
+        "correct": 187,
+        "n": 500,
+        "timeouts": 3,
+        "rerun_alone": 8
+      }
+    }
+  },
+  "prediction_files": {
+    "predict_gpt-4_sqlite.json": "afb13727cd9ba01aa4a4761769567b80746581e13895b63e54e6a5cc38d0c1a6",
+    "predict_gpt-35-turbo_sqlite.json": "cfb1ec56c697378c74b91a87718209a939c4bc45d8bb5f0ab06bc95e8684773b"
+  },
+  "same_gold_in_both": 484
+}

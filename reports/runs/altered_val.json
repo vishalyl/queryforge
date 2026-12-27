@@ -1,0 +1,72 @@
+{
+  "run": "altered_val",
+  "command": "make_altered.py val",
+  "config": {
+    "seed": 17,
+    "kinds": [
+      "thin",
+      "shuffle",
+      "nearmiss"
+    ],
+    "row_cap": 20000,
+    "keep_fraction": 0.6,
+    "change_fraction": 0.1,
+    "max_total_mb": 700,
+    "max_copy_mb": 80,
+    "leaf_row_caps": {
+      "european_football_2": 2000
+    },
+    "timeout_s": 5.0
+  },
+  "seed": 17,
+  "git_commit": "d300266b1b171701b4f57a5dfb3fa70dd684c055-dirty",
+  "time": "2026-12-24T13:53:52+05:30",
+  "output_path": "reports\\runs\\altered_val.json",
+  "results": {
+    "built": {
+      "car_retails": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 253952,
+          "shuffle": 458752,
+          "nearmiss": 462848
+        }
+      },
+      "hockey": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 4608000,
+          "shuffle": 8208384,
+          "nearmiss": 8187904
+        }
+      },
+      "mental_health_survey": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 716800,
+          "shuffle": 1167360,
+          "nearmiss": 1171456
+        }
+      },
+      "olympics": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 1908736,
+          "shuffle": 3723264,
+          "nearmiss": 3727360
+        }
+      },
+      "university": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 438272,
+          "shuffle": 888832,
+          "nearmiss": 888832
+        }
+      }
+    },
+    "failed": {},
+    "total_bytes": 284876800,
+    "out": "data\\altered\\val"
+  }
+}

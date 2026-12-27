@@ -1,0 +1,33 @@
+{
+ "pairs": {
+  "train|val": {
+   "shared_databases": [],
+   "shared_files": [],
+   "table_overlap": [],
+   "exact_questions": [],
+   "similar_questions": [],
+   "exact_gold_sql": []
+  },
+  "train|dev": {
+   "shared_databases": [],
+   "shared_files": [],
+   "table_overlap": [],
+   "exact_questions": [],
+   "similar_questions": [],
+   "exact_gold_sql": []
+  },
+  "val|dev": {
+   "shared_databases": [],
+   "shared_files": [],
+   "table_overlap": [],
+   "exact_questions": [],
+   "similar_questions": [],
+   "exact_gold_sql": []
+  }
+ },
+ "dropped_from_train": [],
+ "thresholds": [
+  0.5,
+  0.8
+ ]
+}

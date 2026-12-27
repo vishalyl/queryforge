@@ -1,0 +1,53 @@
+{
+  "run": "score_sft_dev_refusal",
+  "command": "report.py sft_dev sft_val_refusal sft_handmade_refusal sft_dev_refusal grpo_dev grpo_val_refusal grpo_handmade_refusal grpo_dev_refusal",
+  "config": {
+    "timeout_s": 30.0,
+    "workers": 2,
+    "slow_s": 10.0,
+    "split": "dev",
+    "bootstrap_resamples": 10000
+  },
+  "seed": 17,
+  "git_commit": "d15d05b0acca586241a7315fabab8bb647fcb79c",
+  "time": "2026-12-25T14:25:51+05:30",
+  "output_path": "reports\\runs\\score_sft_dev_refusal.json",
+  "results": {
+    "n": 150,
+    "answerable": 0,
+    "unanswerable": 150,
+    "refusal_recall": {
+      "n": 150,
+      "value": 58.0,
+      "ci95": [
+        50.0,
+        66.0
+      ]
+    },
+    "named_missing": {
+      "n": 87,
+      "value": 37.93103448275862,
+      "ci95": [
+        27.59,
+        48.28
+      ]
+    },
+    "generations": "reports\\preds\\sft_dev_refusal.gen.jsonl",
+    "generations_sha256": "4db60ffebf16d2dfac78aef6162219dc2828138bc5b5bcf017370135e7fb4e4e",
+    "verdicts_path": "reports\\preds\\sft_dev_refusal.jsonl",
+    "altered_databases": [
+      "california_schools",
+      "card_games",
+      "codebase_community",
+      "debit_card_specializing",
+      "european_football_2",
+      "financial",
+      "formula_1",
+      "student_club",
+      "superhero",
+      "thrombosis_prediction",
+      "toxicology"
+    ],
+    "slow": []
+  }
+}

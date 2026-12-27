@@ -1,0 +1,24 @@
+{
+  "run": "sft_choice",
+  "command": "pick_sft.py apply",
+  "config": {
+    "rule": "the last checkpoint"
+  },
+  "seed": 17,
+  "git_commit": "802e769174ea46bd124a530c5d2b13ae0cfcd08b",
+  "time": "2026-12-25T01:15:58+05:30",
+  "output_path": "reports\\runs\\sft_choice.json",
+  "results": {
+    "chosen": "step-00145",
+    "scores": {
+      "step-00145": {
+        "n": 300,
+        "value": 31.666666666666668,
+        "ci95": [
+          26.33,
+          37.0
+        ]
+      }
+    }
+  }
+}

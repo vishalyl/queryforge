@@ -1,0 +1,57 @@
+{
+  "run": "sft",
+  "command": "sft.py --steps 145",
+  "config": {
+    "model": {
+      "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+      "quantization": "nf4",
+      "attn_implementation": "sdpa"
+    },
+    "lora": {
+      "r": 32,
+      "alpha": 64,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "seed": 17,
+    "learning_rate": 0.0002,
+    "warmup_fraction": 0.03,
+    "accumulation": 8,
+    "max_length": 2048,
+    "max_turns": 4,
+    "single_turn_fraction": 0.25,
+    "refusal_fraction": 0.12,
+    "time_box_minutes": 40.0,
+    "save_minutes": 9.0,
+    "max_steps": null
+  },
+  "seed": 17,
+  "git_commit": "98ac3175e63935b80011a4e290688e6a69e79af0",
+  "time": "2026-12-25T00:21:23+05:30",
+  "output_path": "reports\\runs\\sft.json",
+  "results": {
+    "step": 145,
+    "epoch": 0,
+    "position": 1160,
+    "seconds": 2121.797000000002,
+    "tokens": 1003519,
+    "questions": 3494,
+    "final": "data\\runs\\sft\\step-00145",
+    "planned_steps": 145,
+    "examples": 3600,
+    "refusals": 432,
+    "peak_gb": 5.17,
+    "log": "data\\runs\\sft\\log.jsonl",
+    "subset_sha256": "40812dda7a11db6324dfe15b17a929355d79459121f6f837a5a264cb98b7c30e",
+    "prompt_hash": "8196df684770f44cebda2daf7a9d9e81f95e9a6cb2cb032cbf5052f8429f4fed"
+  }
+}

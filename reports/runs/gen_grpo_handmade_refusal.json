@@ -1,0 +1,31 @@
+{
+  "run": "gen_grpo_handmade_refusal",
+  "command": "generate.py --stage grpo --adapter ../../data/queryforge/runs/grpo/final --sets demo val_refusal handmade_refusal dev_refusal dev",
+  "config": {
+    "precision": "bf16",
+    "batch_size": 32,
+    "batch_tokens": 36000,
+    "max_new_tokens": 192,
+    "model": {
+      "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+      "quantization": "nf4",
+      "attn_implementation": "sdpa"
+    },
+    "adapter": "..\\..\\data\\queryforge\\runs\\grpo\\final"
+  },
+  "seed": 17,
+  "git_commit": "d15d05b0acca586241a7315fabab8bb647fcb79c",
+  "time": "2026-12-25T12:11:55+05:30",
+  "output_path": "reports\\runs\\gen_grpo_handmade_refusal.json",
+  "results": {
+    "generated": 40,
+    "seconds": 30.5,
+    "new_tokens": 644,
+    "outputs": "reports\\preds\\grpo_handmade_refusal.gen.jsonl",
+    "n": 40,
+    "prompt_config": "prompt",
+    "prompt_hash": "8196df684770f44cebda2daf7a9d9e81f95e9a6cb2cb032cbf5052f8429f4fed",
+    "trimmed_prompts": 8
+  }
+}

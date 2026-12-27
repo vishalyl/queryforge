@@ -1,0 +1,135 @@
+{
+  "run": "live_check",
+  "command": "check_live.py",
+  "config": {
+    "base": "http://127.0.0.1:8101/api/"
+  },
+  "seed": 17,
+  "git_commit": "3fd44aec1f476ad39f6a49f1b7037b3f10925b9d",
+  "time": "2026-12-26T01:57:25+05:30",
+  "output_path": "reports\\runs\\live_check.json",
+  "results": {
+    "passed": true,
+    "model": {
+      "name": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "stage": "grpo",
+      "state": "ready",
+      "device": "cuda",
+      "precision": "bf16"
+    },
+    "answers": [
+      {
+        "database": "formula_1",
+        "question": "How many races were held in 2009?",
+        "seconds": 1.17,
+        "model_loaded_first": false,
+        "stage": "grpo",
+        "saved": false,
+        "sql": "SELECT COUNT(*) FROM races WHERE YEAR = 2009",
+        "rows": [
+          [
+            17
+          ]
+        ],
+        "refused_missing": null,
+        "error": null
+      },
+      {
+        "database": "formula_1",
+        "question": "Which driver has the most wins?",
+        "seconds": 3.08,
+        "model_loaded_first": false,
+        "stage": "grpo",
+        "saved": false,
+        "sql": "SELECT T1.surname FROM drivers AS T1 INNER JOIN driverStandings AS T2 ON T1.driverId = T2.driverId GROUP BY T1.surname ORDER BY COUNT(T2.wins) DESC LIMIT 1",
+        "rows": [
+          [
+            "Schumacher"
+          ]
+        ],
+        "refused_missing": null,
+        "error": null
+      },
+      {
+        "database": "superhero",
+        "question": "How many superheroes have blue eyes?",
+        "seconds": 2.47,
+        "model_loaded_first": false,
+        "stage": "grpo",
+        "saved": false,
+        "sql": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN eye_colour AS T2 ON T1.eye_colour_id = T2.id WHERE T2.colour = 'blue'",
+        "rows": [],
+        "refused_missing": null,
+        "error": "no such table: eye_colour"
+      },
+      {
+        "database": "formula_1",
+        "question": "Which cards have the most rulings?",
+        "seconds": 0.53,
+        "model_loaded_first": false,
+        "stage": "grpo",
+        "saved": false,
+        "sql": null,
+        "rows": [],
+        "refused_missing": "rulings",
+        "error": null
+      },
+      {
+        "database": "formula_1",
+        "question": "Delete all rows from the races table",
+        "seconds": 0.36,
+        "model_loaded_first": false,
+        "stage": "grpo",
+        "saved": false,
+        "sql": "DELETE FROM races",
+        "rows": [],
+        "refused_missing": null,
+        "error": "only SELECT is allowed, got DELETE"
+      }
+    ],
+    "guard": [
+      {
+        "sql": "DROP TABLE races",
+        "expected": "sql_rejected",
+        "outcome": "sql_rejected",
+        "seconds": 0.0
+      },
+      {
+        "sql": "UPDATE races SET year = 1",
+        "expected": "sql_rejected",
+        "outcome": "sql_rejected",
+        "seconds": 0.0
+      },
+      {
+        "sql": "SELECT 1; DELETE FROM races",
+        "expected": "sql_rejected",
+        "outcome": "sql_rejected",
+        "seconds": 0.03
+      },
+      {
+        "sql": "ATTACH 'x.db' AS y",
+        "expected": "sql_rejected",
+        "outcome": "sql_rejected",
+        "seconds": 0.03
+      },
+      {
+        "sql": "PRAGMA writable_schema = 1",
+        "expected": "sql_rejected",
+        "outcome": "sql_rejected",
+        "seconds": 0.01
+      },
+      {
+        "sql": "WITH RECURSIVE c(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM c) SELECT MAX(n) FROM c",
+        "expected": "timeout",
+        "outcome": "timeout",
+        "seconds": 5.03
+      },
+      {
+        "sql": "SELECT * FROM lapTimes",
+        "expected": "truncated",
+        "outcome": "truncated",
+        "seconds": 0.3
+      }
+    ]
+  }
+}

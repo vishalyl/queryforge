@@ -1,0 +1,8 @@
+size: 1p5b
+stage: grpo
+adapter: runs/grpo/final  # under the data folder; chosen by reports/runs/served_choice.json
+idle_minutes: 10
+queue: 4
+wait_seconds: 60  # longest wait for a turn
+stall_seconds: 120  # silence after which the model counts as stuck
+max_new_tokens: 192

@@ -1,0 +1,312 @@
+{
+  "run": "altered_train",
+  "command": "make_altered.py train",
+  "config": {
+    "seed": 17,
+    "kinds": [
+      "thin",
+      "shuffle",
+      "nearmiss"
+    ],
+    "row_cap": 20000,
+    "keep_fraction": 0.6,
+    "change_fraction": 0.1,
+    "max_total_mb": 2500,
+    "max_copy_mb": 80,
+    "leaf_row_caps": {
+      "european_football_2": 2000
+    },
+    "timeout_s": 5.0
+  },
+  "seed": 17,
+  "git_commit": "41fd67a4cd5a55a8873dba37674fda42a2004597-dirty",
+  "time": "2026-12-24T15:10:08+05:30",
+  "output_path": "reports\\runs\\altered_train.json",
+  "results": {
+    "built": {
+      "address": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 6365184,
+          "shuffle": 10530816,
+          "nearmiss": 10571776
+        }
+      },
+      "app_store": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 2740224,
+          "shuffle": 4481024,
+          "nearmiss": 4509696
+        }
+      },
+      "book_publishing_company": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 159744,
+          "shuffle": 188416,
+          "nearmiss": 188416
+        }
+      },
+      "books": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 2142208,
+          "shuffle": 5042176,
+          "nearmiss": 5091328
+        }
+      },
+      "cars": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 57344,
+          "shuffle": 118784,
+          "nearmiss": 114688
+        }
+      },
+      "citeseer": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 1421312,
+          "shuffle": 2314240,
+          "nearmiss": 2322432
+        }
+      },
+      "computer_student": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 61440,
+          "shuffle": 69632,
+          "nearmiss": 69632
+        }
+      },
+      "cookbook": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 696320,
+          "shuffle": 1265664,
+          "nearmiss": 1241088
+        }
+      },
+      "craftbeer": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 139264,
+          "shuffle": 241664,
+          "nearmiss": 258048
+        }
+      },
+      "cs_semester": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 61440,
+          "shuffle": 61440,
+          "nearmiss": 61440
+        }
+      },
+      "european_football_1": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 724992,
+          "shuffle": 1175552,
+          "nearmiss": 1175552
+        }
+      },
+      "food_inspection": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 2486272,
+          "shuffle": 4120576,
+          "nearmiss": 4325376
+        }
+      },
+      "food_inspection_2": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 5382144,
+          "shuffle": 8814592,
+          "nearmiss": 8798208
+        }
+      },
+      "genes": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 524288,
+          "shuffle": 872448,
+          "nearmiss": 888832
+        }
+      },
+      "human_resources": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 36864,
+          "shuffle": 36864,
+          "nearmiss": 36864
+        }
+      },
+      "image_and_language": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 1490944,
+          "shuffle": 2699264,
+          "nearmiss": 2686976
+        }
+      },
+      "law_episode": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 237568,
+          "shuffle": 466944,
+          "nearmiss": 466944
+        }
+      },
+      "legislator": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 2396160,
+          "shuffle": 3903488,
+          "nearmiss": 4005888
+        }
+      },
+      "menu": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 5238784,
+          "shuffle": 9453568,
+          "nearmiss": 9588736
+        }
+      },
+      "movie": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 937984,
+          "shuffle": 1654784,
+          "nearmiss": 1658880
+        }
+      },
+      "movies_4": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 3854336,
+          "shuffle": 7589888,
+          "nearmiss": 7598080
+        }
+      },
+      "professional_basketball": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 3088384,
+          "shuffle": 5910528,
+          "nearmiss": 5943296
+        }
+      },
+      "regional_sales": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 307200,
+          "shuffle": 1511424,
+          "nearmiss": 1507328
+        }
+      },
+      "restaurant": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 667648,
+          "shuffle": 1417216,
+          "nearmiss": 1433600
+        }
+      },
+      "sales": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 1105920,
+          "shuffle": 1835008,
+          "nearmiss": 1826816
+        }
+      },
+      "sales_in_weather": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 2134016,
+          "shuffle": 3538944,
+          "nearmiss": 3584000
+        }
+      },
+      "shakespeare": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 2523136,
+          "shuffle": 4235264,
+          "nearmiss": 4268032
+        }
+      },
+      "shipping": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 90112,
+          "shuffle": 192512,
+          "nearmiss": 192512
+        }
+      },
+      "soccer_2016": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 598016,
+          "shuffle": 4263936,
+          "nearmiss": 4268032
+        }
+      },
+      "social_media": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 3858432,
+          "shuffle": 8683520,
+          "nearmiss": 8040448
+        }
+      },
+      "software_company": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 2347008,
+          "shuffle": 3870720,
+          "nearmiss": 3866624
+        }
+      },
+      "synthea": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 18178048,
+          "shuffle": 30175232,
+          "nearmiss": 30199808
+        }
+      },
+      "video_games": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 1331200,
+          "shuffle": 2756608,
+          "nearmiss": 2748416
+        }
+      },
+      "works_cycles": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 30023680,
+          "shuffle": 73854976,
+          "nearmiss": 73715712
+        }
+      },
+      "world": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 225280,
+          "shuffle": 344064,
+          "nearmiss": 339968
+        }
+      }
+    },
+    "failed": {},
+    "total_bytes": 993943552,
+    "out": "data\\altered\\train"
+  }
+}

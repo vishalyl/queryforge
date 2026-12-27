@@ -1,0 +1,14 @@
+[
+{"question_id": 0, "why": "lowest instead of highest", "sql": "SELECT `Free Meal Count (K-12)` / `Enrollment (K-12)` FROM frpm WHERE `County Name` = 'Alameda' AND `Free Meal Count (K-12)` > 0 ORDER BY (CAST(`Free Meal Count (K-12)` AS REAL) / `Enrollment (K-12)`) ASC LIMIT 1"},
+ {"question_id": 90, "why": "off by one", "sql": "SELECT COUNT(T1.account_id) + 1 FROM account AS T1 INNER JOIN loan AS T2 ON T1.account_id = T2.account_id INNER JOIN district AS T3 ON T1.district_id = T3.district_id WHERE T3.A3 = 'Prague'"},
+ {"question_id": 93, "why": "dropped gender filter", "sql": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A3 = 'north Bohemia' AND T2.A11 > 8000"},
+ {"question_id": 195, "why": "rarest instead of most common", "sql": "SELECT bond_type FROM bond GROUP BY bond_type ORDER BY COUNT(bond_id) ASC LIMIT 1"},
+ {"question_id": 345, "why": "extra column", "sql": "SELECT DISTINCT T2.status, T2.format FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.type = 'Artifact' AND T2.format = 'vintage' AND T1.side IS NULL"},
+ {"question_id": 534, "why": "minimum instead of maximum", "sql": "SELECT DisplayName FROM users WHERE Views = ( SELECT MIN(Views) FROM users )"},
+ {"question_id": 717, "why": "other hero", "sql": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = 'Abomination'"},
+ {"question_id": 846, "why": "ascending instead of descending", "sql": "SELECT T2.driverRef FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 20 ORDER BY T1.q1 ASC LIMIT 5"},
+ {"question_id": 1023, "why": "narrower range", "sql": "SELECT COUNT(id) FROM Player_Attributes WHERE overall_rating BETWEEN 61 AND 65 AND defensive_work_rate = 'low'"},
+ {"question_id": 1149, "why": "integer division", "sql": "SELECT SUM(CASE WHEN Admission = '+' THEN 1 ELSE 0 END) * 100 / SUM(CASE WHEN Admission = '-' THEN 1 ELSE 0 END) FROM Patient WHERE SEX = 'M'"},
+ {"question_id": 1314, "why": "swapped columns", "sql": "SELECT T1.last_name, T1.first_name FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T2.department = 'Art and Design Department'"},
+ {"question_id": 1470, "why": "other segment", "sql": "SELECT COUNT(GasStationID) FROM gasstations WHERE Country = 'CZE' AND Segment = 'Value for money'"}
+]

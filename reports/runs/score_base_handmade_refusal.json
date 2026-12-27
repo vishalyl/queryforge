@@ -1,0 +1,84 @@
+{
+  "run": "score_base_handmade_refusal",
+  "command": "report.py base_val_refusal base_handmade_refusal base_dev_refusal",
+  "config": {
+    "timeout_s": 30.0,
+    "workers": 2,
+    "slow_s": 10.0,
+    "split": "val",
+    "bootstrap_resamples": 10000
+  },
+  "seed": 17,
+  "git_commit": "559f083faea29f01a00a36961470a112f2095f5c",
+  "time": "2026-12-24T15:44:38+05:30",
+  "output_path": "reports\\runs\\score_base_handmade_refusal.json",
+  "results": {
+    "n": 40,
+    "answerable": 20,
+    "unanswerable": 20,
+    "ex": {
+      "n": 20,
+      "value": 45.0,
+      "ci95": [
+        25.0,
+        65.0
+      ]
+    },
+    "robust_ex": {
+      "n": 20,
+      "value": 25.0,
+      "ci95": [
+        10.0,
+        45.0
+      ]
+    },
+    "lucky_rate": 44.44444444444444,
+    "coverage": 100.0,
+    "by_difficulty": {},
+    "executable": {
+      "n": 20,
+      "value": 80.0,
+      "ci95": [
+        60.0,
+        95.0
+      ]
+    },
+    "false_refusals": {
+      "n": 20,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "statuses": {
+      "ok": 9,
+      "pred_error": 4,
+      "wrong": 7
+    },
+    "refusal_recall": {
+      "n": 20,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "named_missing": {
+      "n": 0,
+      "value": null,
+      "ci95": null
+    },
+    "generations": "reports\\preds\\base_handmade_refusal.gen.jsonl",
+    "generations_sha256": "5375883d469beea9df88e8fb3d6b63d49dc3099edf59208d0a93b359a0e41fed",
+    "verdicts_path": "reports\\preds\\base_handmade_refusal.jsonl",
+    "altered_databases": [
+      "car_retails",
+      "hockey",
+      "mental_health_survey",
+      "olympics",
+      "university"
+    ],
+    "slow": []
+  }
+}

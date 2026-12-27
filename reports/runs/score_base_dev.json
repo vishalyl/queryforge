@@ -1,0 +1,224 @@
+{
+  "run": "score_base_dev",
+  "command": "report.py base_dev",
+  "config": {
+    "timeout_s": 30.0,
+    "workers": 2,
+    "slow_s": 10.0,
+    "split": "dev",
+    "bootstrap_resamples": 10000
+  },
+  "seed": 17,
+  "git_commit": "559f083faea29f01a00a36961470a112f2095f5c",
+  "time": "2026-12-24T15:44:32+05:30",
+  "output_path": "reports\\runs\\score_base_dev.json",
+  "results": {
+    "n": 1534,
+    "answerable": 1534,
+    "unanswerable": 0,
+    "ex": {
+      "n": 1534,
+      "value": 24.83702737940026,
+      "ci95": [
+        22.69,
+        26.99
+      ]
+    },
+    "robust_ex": {
+      "n": 1534,
+      "value": 22.359843546284225,
+      "ci95": [
+        20.27,
+        24.45
+      ]
+    },
+    "lucky_rate": 9.973753280839896,
+    "coverage": 89.76377952755905,
+    "by_difficulty": {
+      "challenging": {
+        "n": 145,
+        "value": 17.93103448275862,
+        "ci95": [
+          11.72,
+          24.14
+        ]
+      },
+      "moderate": {
+        "n": 464,
+        "value": 15.732758620689655,
+        "ci95": [
+          12.5,
+          19.18
+        ]
+      },
+      "simple": {
+        "n": 925,
+        "value": 30.486486486486488,
+        "ci95": [
+          27.57,
+          33.51
+        ]
+      }
+    },
+    "executable": {
+      "n": 1534,
+      "value": 50.19556714471969,
+      "ci95": [
+        47.65,
+        52.67
+      ]
+    },
+    "false_refusals": {
+      "n": 1534,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "statuses": {
+      "ok": 381,
+      "pred_error": 760,
+      "timeout": 4,
+      "wrong": 389
+    },
+    "generations": "reports\\preds\\base_dev.gen.jsonl",
+    "generations_sha256": "353251d56804d6182b3392412bed7f79e0230325a36581f027c7485d39f400a0",
+    "verdicts_path": "reports\\preds\\base_dev.jsonl",
+    "altered_databases": [
+      "california_schools",
+      "card_games",
+      "codebase_community",
+      "debit_card_specializing",
+      "european_football_2",
+      "financial",
+      "formula_1",
+      "student_club",
+      "superhero",
+      "thrombosis_prediction",
+      "toxicology"
+    ],
+    "slow": [
+      {
+        "first": {
+          "id": "dev-518",
+          "correct": false,
+          "status": "timeout",
+          "gold_s": 0.0,
+          "total_s": 30.014999999999418,
+          "difficulty": "moderate",
+          "error": null
+        },
+        "alone": {
+          "id": "dev-518",
+          "correct": false,
+          "status": "timeout",
+          "gold_s": 0.0,
+          "total_s": 30.031999999999243,
+          "difficulty": "moderate",
+          "error": null
+        }
+      },
+      {
+        "first": {
+          "id": "dev-701",
+          "correct": false,
+          "status": "timeout",
+          "gold_s": 0.0,
+          "total_s": 30.01600000000326,
+          "difficulty": "challenging",
+          "error": null
+        },
+        "alone": {
+          "id": "dev-701",
+          "correct": false,
+          "status": "timeout",
+          "gold_s": 0.0,
+          "total_s": 30.014999999999418,
+          "difficulty": "challenging",
+          "error": null
+        }
+      },
+      {
+        "first": {
+          "id": "dev-150",
+          "correct": false,
+          "status": "timeout",
+          "gold_s": 0.18800000000192085,
+          "total_s": 30.01600000000326,
+          "difficulty": "moderate",
+          "error": null
+        },
+        "alone": {
+          "id": "dev-150",
+          "correct": false,
+          "status": "timeout",
+          "gold_s": 0.8440000000045984,
+          "total_s": 30.01600000000326,
+          "difficulty": "moderate",
+          "error": null
+        }
+      },
+      {
+        "first": {
+          "id": "dev-106",
+          "correct": false,
+          "status": "timeout",
+          "gold_s": 0.8439999999973224,
+          "total_s": 30.031000000002678,
+          "difficulty": "simple",
+          "error": null
+        },
+        "alone": {
+          "id": "dev-106",
+          "correct": false,
+          "status": "timeout",
+          "gold_s": 0.875,
+          "total_s": 30.031000000002678,
+          "difficulty": "simple",
+          "error": null
+        }
+      },
+      {
+        "first": {
+          "id": "dev-179",
+          "correct": false,
+          "status": "wrong",
+          "gold_s": 7.640999999995984,
+          "total_s": 11.156999999999243,
+          "difficulty": "simple",
+          "error": null
+        },
+        "alone": {
+          "id": "dev-179",
+          "correct": false,
+          "status": "wrong",
+          "gold_s": 3.0,
+          "total_s": 3.3439999999973224,
+          "difficulty": "simple",
+          "error": null
+        }
+      },
+      {
+        "first": {
+          "id": "dev-108",
+          "correct": false,
+          "status": "pred_error",
+          "gold_s": 11.046000000002095,
+          "total_s": 11.06199999999808,
+          "difficulty": "simple",
+          "error": null
+        },
+        "alone": {
+          "id": "dev-108",
+          "correct": false,
+          "status": "pred_error",
+          "gold_s": 1.2030000000013388,
+          "total_s": 1.2030000000013388,
+          "difficulty": "simple",
+          "error": "OperationalError: misuse of aggregate: COUNT()"
+        }
+      }
+    ]
+  }
+}

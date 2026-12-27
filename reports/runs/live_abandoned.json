@@ -1,0 +1,78 @@
+{
+  "run": "live_abandoned",
+  "command": "check_abandoned.py",
+  "config": {
+    "question": "Which drivers have won a race in Monaco, with the year and the name of their constructor?"
+  },
+  "seed": 17,
+  "git_commit": "94bdfbbf9c67e9b86db35a5d5fc0e616c62a5a06-dirty",
+  "time": "2026-12-26T12:45:55+05:30",
+  "output_path": "reports\\runs\\live_abandoned.json",
+  "results": {
+    "passed": true,
+    "left": [
+      {
+        "left_at": "event: start",
+        "stayed_s": 0.0,
+        "model_free_again_s": 16.12
+      },
+      {
+        "left_at": "\"phase\": \"loading_model\"",
+        "stayed_s": 3.28,
+        "model_free_again_s": 0.0
+      },
+      {
+        "left_at": "\"phase\": \"generating\"",
+        "stayed_s": 0.0,
+        "model_free_again_s": 0.27
+      },
+      {
+        "left_at": "event: token",
+        "stayed_s": 0.14,
+        "model_free_again_s": 0.14
+      },
+      {
+        "left_at": "event: token",
+        "stayed_s": 0.16,
+        "model_free_again_s": 0.14
+      }
+    ],
+    "left_together": 3,
+    "answers": [
+      {
+        "question": "How many races were held in 2009?",
+        "seconds": 0.94,
+        "sql": "SELECT COUNT(*) FROM races WHERE YEAR = 2009",
+        "rows": [
+          [
+            17
+          ]
+        ],
+        "error": null,
+        "waited_in_line": true,
+        "answered": true
+      },
+      {
+        "question": "Which city has the highest sales?",
+        "seconds": 0.53,
+        "sql": "SELECT city FROM shops ORDER BY sales DESC LIMIT 1",
+        "rows": [
+          [
+            "Pune"
+          ]
+        ],
+        "error": null,
+        "waited_in_line": false,
+        "answered": true
+      }
+    ],
+    "model": {
+      "name": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "stage": "grpo",
+      "state": "ready",
+      "busy": false,
+      "device": "cuda",
+      "precision": "bf16"
+    }
+  }
+}

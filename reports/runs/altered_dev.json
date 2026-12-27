@@ -1,0 +1,120 @@
+{
+  "run": "altered_dev",
+  "command": "make_altered.py dev",
+  "config": {
+    "seed": 17,
+    "kinds": [
+      "thin",
+      "shuffle",
+      "nearmiss"
+    ],
+    "row_cap": 20000,
+    "keep_fraction": 0.6,
+    "change_fraction": 0.1,
+    "max_total_mb": 700,
+    "max_copy_mb": 80,
+    "leaf_row_caps": {
+      "european_football_2": 2000
+    },
+    "timeout_s": 5.0
+  },
+  "seed": 17,
+  "git_commit": "d300266b1b171701b4f57a5dfb3fa70dd684c055-dirty",
+  "time": "2026-12-24T13:55:49+05:30",
+  "output_path": "reports\\runs\\altered_dev.json",
+  "results": {
+    "built": {
+      "california_schools": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 7086080,
+          "shuffle": 12443648,
+          "nearmiss": 12279808
+        }
+      },
+      "card_games": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 25821184,
+          "shuffle": 43155456,
+          "nearmiss": 43180032
+        }
+      },
+      "codebase_community": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 39284736,
+          "shuffle": 77455360,
+          "nearmiss": 74489856
+        }
+      },
+      "debit_card_specializing": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 1359872,
+          "shuffle": 2236416,
+          "nearmiss": 2236416
+        }
+      },
+      "european_football_2": {
+        "leaf_row_cap": 2000,
+        "bytes": {
+          "thin": 1417216,
+          "shuffle": 25968640,
+          "nearmiss": 25763840
+        }
+      },
+      "financial": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 1556480,
+          "shuffle": 2555904,
+          "nearmiss": 2572288
+        }
+      },
+      "formula_1": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 2076672,
+          "shuffle": 6242304,
+          "nearmiss": 6242304
+        }
+      },
+      "student_club": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 983040,
+          "shuffle": 1605632,
+          "nearmiss": 1617920
+        }
+      },
+      "superhero": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 131072,
+          "shuffle": 536576,
+          "nearmiss": 532480
+        }
+      },
+      "thrombosis_prediction": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 1560576,
+          "shuffle": 2629632,
+          "nearmiss": 2646016
+        }
+      },
+      "toxicology": {
+        "leaf_row_cap": 20000,
+        "bytes": {
+          "thin": 2306048,
+          "shuffle": 4116480,
+          "nearmiss": 4124672
+        }
+      }
+    },
+    "failed": {},
+    "total_bytes": 475025408,
+    "out": "data\\altered\\dev"
+  }
+}

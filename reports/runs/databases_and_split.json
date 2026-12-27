@@ -1,0 +1,80 @@
+{
+  "run": "databases_and_split",
+  "command": "record_databases.py --questions data/bird23/train_filtered.json",
+  "config": {
+    "seed": 17,
+    "val_databases": [
+      "superstore",
+      "hockey",
+      "university",
+      "car_retails",
+      "mental_health_survey",
+      "olympics"
+    ],
+    "val_min_databases": 3,
+    "val_min_questions": 300,
+    "val_sample_size": 300,
+    "min_gold_pass": 0.95,
+    "gold_timeout_s": 30.0
+  },
+  "seed": 17,
+  "git_commit": "d1a6b9a8cb1ae5c7178cf7d89b6d53f03f92eb0d",
+  "time": "2026-12-24T13:42:47+05:30",
+  "output_path": "reports\\runs\\databases_and_split.json",
+  "results": {
+    "questions_file": "data\\bird23\\train_filtered.json",
+    "subset_sha256": "40812dda7a11db6324dfe15b17a929355d79459121f6f837a5a264cb98b7c30e",
+    "arrived": 40,
+    "rejected": [],
+    "train_databases": [
+      "address",
+      "app_store",
+      "book_publishing_company",
+      "books",
+      "cars",
+      "citeseer",
+      "computer_student",
+      "cookbook",
+      "craftbeer",
+      "cs_semester",
+      "european_football_1",
+      "food_inspection",
+      "food_inspection_2",
+      "genes",
+      "human_resources",
+      "image_and_language",
+      "law_episode",
+      "legislator",
+      "menu",
+      "movie",
+      "movies_4",
+      "professional_basketball",
+      "regional_sales",
+      "restaurant",
+      "sales",
+      "sales_in_weather",
+      "shakespeare",
+      "shipping",
+      "soccer_2016",
+      "social_media",
+      "software_company",
+      "synthea",
+      "video_games",
+      "works_cycles",
+      "world"
+    ],
+    "val_databases": [
+      "car_retails",
+      "hockey",
+      "mental_health_survey",
+      "olympics",
+      "university"
+    ],
+    "questions": {
+      "train": 3168,
+      "val": 567
+    },
+    "val_sample": 300,
+    "split_path": "data\\processed\\split.json"
+  }
+}

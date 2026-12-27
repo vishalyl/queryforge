@@ -1,0 +1,468 @@
+{
+ "main_table": [
+  {
+   "model": "Untrained",
+   "dev EX": "24.8 [22.7, 27.0]",
+   "robust EX": "22.4 [20.3, 24.4]",
+   "lucky rate": 10.0,
+   "lucky coverage": 89.8,
+   "executable": 50.2,
+   "false refusals": 0.0,
+   "EX challenging": 17.9,
+   "EX moderate": 15.7,
+   "EX simple": 30.5,
+   "refusal recall": 0.0,
+   "named missing": null,
+   "handmade recall": 0.0,
+   "handmade false refusals": 0.0
+  },
+  {
+   "model": "SFT",
+   "dev EX": "31.9 [29.5, 34.2]",
+   "robust EX": "29.1 [26.8, 31.4]",
+   "lucky rate": 8.8,
+   "lucky coverage": 91.4,
+   "executable": 62.6,
+   "false refusals": 5.3,
+   "EX challenging": 15.2,
+   "EX moderate": 20.7,
+   "EX simple": 40.1,
+   "refusal recall": 58.0,
+   "named missing": 37.9,
+   "handmade recall": 100.0,
+   "handmade false refusals": 25.0
+  },
+  {
+   "model": "SFT + GRPO",
+   "dev EX": "31.4 [29.0, 33.6]",
+   "robust EX": "28.5 [26.2, 30.7]",
+   "lucky rate": 9.1,
+   "lucky coverage": 91.7,
+   "executable": 63.0,
+   "false refusals": 4.2,
+   "EX challenging": 15.9,
+   "EX moderate": 19.6,
+   "EX simple": 39.7,
+   "refusal recall": 56.7,
+   "named missing": 38.8,
+   "handmade recall": 100.0,
+   "handmade false refusals": 25.0
+  }
+ ],
+ "references": [
+  {
+   "model": "Qwen2.5-3B, untrained",
+   "dev EX": 31.88,
+   "source": "birdsql/bird23-train-filtered card",
+   "setup": "other people's run"
+  },
+  {
+   "model": "Qwen2.5-3B, SFT on the same filtered data",
+   "dev EX": 50.0,
+   "source": "birdsql/bird23-train-filtered card",
+   "setup": "other people's run, full data"
+  },
+  {
+   "model": "SLM-SQL, Qwen2.5-Coder-1.5B",
+   "dev EX": 67.08,
+   "source": "arXiv 2507.22478",
+   "setup": "far more data, four 80 GB GPUs, many samples per question"
+  },
+  {
+   "model": "SQL-R1 3B",
+   "dev EX": 54.6,
+   "source": "arXiv 2504.08600",
+   "setup": "8 candidates per question, eight 80 GB GPUs"
+  },
+  {
+   "model": "Arctic-Text2SQL 7B",
+   "dev EX": 68.9,
+   "source": "arXiv 2505.20315",
+   "setup": "7B model"
+  }
+ ],
+ "metric_check": {
+  "passed": true,
+  "passing_gold_versions": [
+   "mini_dev_2025-07-04"
+  ],
+  "tolerance": 1.0,
+  "scores": {
+   "mini_dev_2025-07-04": {
+    "gpt-4": {
+     "ex": 47.6,
+     "published": 47.8,
+     "correct": 238,
+     "n": 500,
+     "timeouts": 2,
+     "rerun_alone": 6
+    },
+    "gpt-35-turbo": {
+     "ex": 37.6,
+     "published": 38.0,
+     "correct": 188,
+     "n": 500,
+     "timeouts": 3,
+     "rerun_alone": 4
+    }
+   },
+   "dev_20240627": {
+    "gpt-4": {
+     "ex": 46.6,
+     "published": 47.8,
+     "correct": 233,
+     "n": 500,
+     "timeouts": 2,
+     "rerun_alone": 3
+    },
+    "gpt-35-turbo": {
+     "ex": 37.4,
+     "published": 38.0,
+     "correct": 187,
+     "n": 500,
+     "timeouts": 3,
+     "rerun_alone": 8
+    }
+   }
+  },
+  "prediction_files": {
+   "predict_gpt-4_sqlite.json": "afb13727cd9ba01aa4a4761769567b80746581e13895b63e54e6a5cc38d0c1a6",
+   "predict_gpt-35-turbo_sqlite.json": "cfb1ec56c697378c74b91a87718209a939c4bc45d8bb5f0ab06bc95e8684773b"
+  },
+  "same_gold_in_both": 484
+ },
+ "lucky_cases": [
+  {
+   "stage": "grpo",
+   "question": "Calculate the percentage of players who prefer left foot, who were born between 1987 and 1992.",
+   "predicted": "SELECT CAST(SUM(CASE WHEN T2.preferred_foot = 'left' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T2.player_fifa_api_id) FROM Player AS T1 INNER JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id WHERE STRFTIME('%Y', T1.birthday) >= '1987' AND STRFTIME('%Y', T1.birthday) <= '1992'",
+   "gold": "SELECT CAST(COUNT(CASE WHEN t2.preferred_foot = 'left' THEN t1.id ELSE NULL END) AS REAL) * 100 / COUNT(t1.id) percent FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE SUBSTR(t1.birthday, 1, 4) BETWEEN '1987' AND '1992'"
+  },
+  {
+   "stage": "grpo",
+   "question": "Among the players born before the year 1986, how many of them would remain in his position and defense while the team attacked?",
+   "predicted": "SELECT COUNT(DISTINCT T1.player_api_id) FROM Player_Attributes AS T1 INNER JOIN Player AS T2 ON T1.player_api_id = T2.player_api_id WHERE strftime('%Y', T2.birthday) < '1986' AND T1.defensive_work_rate = 'high'",
+   "gold": "SELECT COUNT(DISTINCT t1.player_name) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE STRFTIME('%Y',t1.birthday) < '1986' AND t2.defensive_work_rate = 'high'"
+  },
+  {
+   "stage": "grpo",
+   "question": "Which players had an overall rating of over 80 from 2008 to 2010? Please list player names.",
+   "predicted": "SELECT T1.player_name FROM Player AS T1 INNER JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id WHERE T2.overall_rating > 80 AND strftime('%Y', T2.date) BETWEEN '2008' AND '2010'",
+   "gold": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.overall_rating > 80 AND SUBSTR(t2.`date`, 1, 4) BETWEEN '2008' AND '2010'"
+  },
+  {
+   "stage": "grpo",
+   "question": "List the football players with a birthyear of 1970 and a birthmonth of October.",
+   "predicted": "SELECT DISTINCT T1.player_name FROM Player AS T1 INNER JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id WHERE SUBSTR(T1.birthday, 1, 7) = '1970-10'",
+   "gold": "SELECT player_name FROM Player WHERE SUBSTR(birthday, 1, 7) = '1970-10'"
+  },
+  {
+   "stage": "grpo",
+   "question": "Please provide the names of top three football players who are over 180 cm tall in alphabetical order.",
+   "predicted": "SELECT DISTINCT T1.player_name FROM Player AS T1 INNER JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id WHERE T1.height > 180 ORDER BY T1.player_name LIMIT 3",
+   "gold": "SELECT player_name FROM Player WHERE height > 180 ORDER BY player_name LIMIT 3"
+  },
+  {
+   "stage": "grpo",
+   "question": "List down most tallest players' name.",
+   "predicted": "SELECT T1.player_name FROM Player AS T1 INNER JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id ORDER BY T1.height DESC LIMIT 1",
+   "gold": "SELECT player_name FROM (SELECT player_name, height, DENSE_RANK() OVER (ORDER BY height DESC) as rank FROM Player) WHERE rank = 1"
+  },
+  {
+   "stage": "grpo",
+   "question": "List all the football player with the highest potential score.",
+   "predicted": "SELECT DISTINCT T1.player_name FROM Player AS T1 INNER JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id ORDER BY T2.potential DESC LIMIT 1",
+   "gold": "SELECT DISTINCT(t1.player_name) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.potential = (SELECT MAX(potential) FROM Player_Attributes) "
+  },
+  {
+   "stage": "grpo",
+   "question": "What is the name of players with the highest potential?",
+   "predicted": "SELECT T1.player_name FROM Player AS T1 INNER JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id ORDER BY T2.potential DESC LIMIT 1",
+   "gold": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id ORDER BY t2.potential DESC LIMIT 1"
+  },
+  {
+   "stage": "grpo",
+   "question": "Please list player names which are higher than 180.",
+   "predicted": "SELECT T1.player_name FROM Player AS T1 INNER JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id WHERE T1.height > 180",
+   "gold": "SELECT player_name FROM Player WHERE height > 180"
+  },
+  {
+   "stage": "grpo",
+   "question": "Which football player has the shortest height?",
+   "predicted": "SELECT T1.player_name FROM Player AS T1 INNER JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id ORDER BY T1.height ASC LIMIT 1",
+   "gold": "SELECT player_name FROM player ORDER BY height ASC LIMIT 1"
+  },
+  {
+   "stage": "grpo",
+   "question": "Which player is the tallest?",
+   "predicted": "SELECT T1.player_name FROM Player AS T1 INNER JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id ORDER BY T1.height DESC LIMIT 1",
+   "gold": "SELECT player_name FROM Player ORDER BY height DESC LIMIT 1"
+  },
+  {
+   "stage": "grpo",
+   "question": "Which driver created the fastest lap speed in a Formula_1 race? Please give both his forename and surname.",
+   "predicted": "SELECT T1.forename, T1.surname FROM drivers AS T1 INNER JOIN results AS T2 ON T1.driverId = T2.driverId ORDER BY T2.fastestLapSpeed DESC LIMIT 1",
+   "gold": "SELECT T1.forename, T1.surname FROM drivers AS T1 INNER JOIN results AS T2 ON T2.driverId = T1.driverId WHERE T2.fastestLapTime IS NOT NULL ORDER BY T2.fastestLapSpeed DESC LIMIT 1"
+  },
+  {
+   "stage": "grpo",
+   "question": "What is the keyword found on card 'Angel of Mercy'?",
+   "predicted": "SELECT T1.keywords FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Angel of Mercy'",
+   "gold": "SELECT DISTINCT keywords FROM cards WHERE name = 'Angel of Mercy'"
+  },
+  {
+   "stage": "grpo",
+   "question": "What is the highest eligible free rate for K-12 students in the schools in Alameda County?",
+   "predicted": "SELECT MAX(T1.`Percent (%) Eligible Free (K-12)`) FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.County = 'Alameda'",
+   "gold": "SELECT `Free Meal Count (K-12)` / `Enrollment (K-12)` FROM frpm WHERE `County Name` = 'Alameda' ORDER BY (CAST(`Free Meal Count (K-12)` AS REAL) / `Enrollment (K-12)`) DESC LIMIT 1"
+  },
+  {
+   "stage": "grpo",
+   "question": "What is the phone number and extension number for the school that had the 333rd highest average writing score?",
+   "predicted": "SELECT T1.Phone, T1.Ext FROM schools AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds ORDER BY T2.AvgScrWrite DESC LIMIT 1 OFFSET 332",
+   "gold": "SELECT T2.Phone, T2.Ext FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode ORDER BY T1.AvgScrWrite DESC LIMIT 332, 1"
+  },
+  {
+   "stage": "grpo",
+   "question": "What is the average score of the posts owned by the user csgillespie?",
+   "predicted": "SELECT CAST(SUM(T2.Score) AS REAL) / COUNT(T1.Id) FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId WHERE T1.DisplayName = 'csgillespie'",
+   "gold": "SELECT AVG(T1.Score) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T2.DisplayName = 'csgillespie'"
+  },
+  {
+   "stage": "grpo",
+   "question": "How many adults who obtained the badge Supporter?",
+   "predicted": "SELECT COUNT(T2.DisplayName) FROM badges AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE T1.Name = 'Supporter' AND T2.Age >= 19 AND T2.Age <= 65",
+   "gold": "SELECT COUNT(T1.Id) FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T2.Name = 'Supporter' AND T1.Age BETWEEN 19 AND 65"
+  },
+  {
+   "stage": "grpo",
+   "question": "How many badges has the user csgillespie obtained?",
+   "predicted": "SELECT COUNT(T1.Name) FROM badges AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE T2.DisplayName = 'csgillespie'",
+   "gold": "SELECT COUNT(T1.Id) FROM badges AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE T2.DisplayName = 'csgillespie'"
+  },
+  {
+   "stage": "grpo",
+   "question": "Give the number of votes for the post about data visualization.",
+   "predicted": "SELECT COUNT(T1.VoteTypeId) FROM votes AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id WHERE T2.Title LIKE '%data visualization%'",
+   "gold": "SELECT COUNT(T1.Id) FROM posts AS T1 INNER JOIN votes AS T2 ON T1.Id = T2.PostId WHERE T1.Title LIKE '%data visualization%'"
+  },
+  {
+   "stage": "grpo",
+   "question": "For the year that concluded on December 31, 1998, how many male patients on average were tested in the lab each month?",
+   "predicted": "SELECT CAST(SUM(CASE WHEN T2.SEX = 'M' THEN 1 ELSE 0 END) AS REAL) / 12 FROM Laboratory AS T1 INNER JOIN Patient AS T2 ON T1.ID = T2.ID WHERE T1.`Date` >= '1998-01-01' AND T1.`Date` <= '1998-12-31'",
+   "gold": "SELECT CAST(COUNT(T1.ID) AS REAL) / 12 FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE STRFTIME('%Y', T2.Date) = '1998' AND T1.SEX = 'M'"
+  }
+ ],
+ "failures": [
+  {
+   "model": "Untrained",
+   "kind": "names a column that does not exist",
+   "count": 667,
+   "of_questions": 1534
+  },
+  {
+   "model": "Untrained",
+   "kind": "runs, wrong rows: same number of joins (filter, aggregate or column choice)",
+   "count": 231,
+   "of_questions": 1534
+  },
+  {
+   "model": "Untrained",
+   "kind": "runs, wrong rows: more joins than the gold query",
+   "count": 81,
+   "of_questions": 1534
+  },
+  {
+   "model": "Untrained",
+   "kind": "runs, wrong rows: fewer joins than the gold query",
+   "count": 77,
+   "of_questions": 1534
+  },
+  {
+   "model": "Untrained",
+   "kind": "calls a function SQLite does not have",
+   "count": 38,
+   "of_questions": 1534
+  },
+  {
+   "model": "Untrained",
+   "kind": "names a table that does not exist",
+   "count": 32,
+   "of_questions": 1534
+  },
+  {
+   "model": "Untrained",
+   "kind": "is not valid SQL",
+   "count": 13,
+   "of_questions": 1534
+  },
+  {
+   "model": "Untrained",
+   "kind": "fails to run for another reason",
+   "count": 10,
+   "of_questions": 1534
+  },
+  {
+   "model": "Untrained",
+   "kind": "runs longer than the time limit",
+   "count": 4,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT",
+   "kind": "names a column that does not exist",
+   "count": 450,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT",
+   "kind": "runs, wrong rows: same number of joins (filter, aggregate or column choice)",
+   "count": 309,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT",
+   "kind": "refuses an answerable question",
+   "count": 82,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT",
+   "kind": "runs, wrong rows: more joins than the gold query",
+   "count": 82,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT",
+   "kind": "runs, wrong rows: fewer joins than the gold query",
+   "count": 81,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT",
+   "kind": "names a table that does not exist",
+   "count": 30,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT",
+   "kind": "is not valid SQL",
+   "count": 6,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT",
+   "kind": "calls a function SQLite does not have",
+   "count": 3,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT",
+   "kind": "fails to run for another reason",
+   "count": 1,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT",
+   "kind": "runs longer than the time limit",
+   "count": 1,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT + GRPO",
+   "kind": "names a column that does not exist",
+   "count": 457,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT + GRPO",
+   "kind": "runs, wrong rows: same number of joins (filter, aggregate or column choice)",
+   "count": 321,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT + GRPO",
+   "kind": "runs, wrong rows: fewer joins than the gold query",
+   "count": 83,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT + GRPO",
+   "kind": "runs, wrong rows: more joins than the gold query",
+   "count": 82,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT + GRPO",
+   "kind": "refuses an answerable question",
+   "count": 65,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT + GRPO",
+   "kind": "names a table that does not exist",
+   "count": 32,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT + GRPO",
+   "kind": "is not valid SQL",
+   "count": 7,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT + GRPO",
+   "kind": "fails to run for another reason",
+   "count": 2,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT + GRPO",
+   "kind": "runs longer than the time limit",
+   "count": 2,
+   "of_questions": 1534
+  },
+  {
+   "model": "SFT + GRPO",
+   "kind": "calls a function SQLite does not have",
+   "count": 2,
+   "of_questions": 1534
+  }
+ ],
+ "differences": [
+  {
+   "comparison": "sft minus base",
+   "verdict": "measurable",
+   "n": 1534,
+   "difference": 7.040417209908735,
+   "ci95": [
+    4.69,
+    9.39
+   ],
+   "measurable": true
+  },
+  {
+   "comparison": "grpo minus sft",
+   "verdict": "no measurable difference",
+   "n": 1534,
+   "difference": -0.5215123859191656,
+   "ci95": [
+    -1.24,
+    0.13
+   ],
+   "measurable": false
+  }
+ ],
+ "generated_from": [
+  "grpo_dev.jsonl",
+  "score_base_dev",
+  "score_base_dev_refusal",
+  "score_base_handmade_refusal",
+  "score_grpo_dev",
+  "score_grpo_dev_refusal",
+  "score_grpo_handmade_refusal",
+  "score_sft_dev",
+  "score_sft_dev_refusal",
+  "score_sft_handmade_refusal"
+ ]
+}

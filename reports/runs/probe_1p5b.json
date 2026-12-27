@@ -1,0 +1,93 @@
+{
+  "run": "probe_1p5b",
+  "command": "probe.py",
+  "config": {
+    "model": {
+      "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+      "quantization": "nf4",
+      "attn_implementation": "sdpa"
+    },
+    "lora": {
+      "r": 32,
+      "alpha": 64,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "seed": 17,
+    "learning_rate": 0.0002,
+    "warmup_fraction": 0.03,
+    "micro_batch": 1,
+    "accumulation": 8,
+    "max_length": 2048,
+    "max_turns": 4,
+    "single_turn_fraction": 0.25,
+    "refusal_fraction": 0.12,
+    "time_box_minutes": 40.0,
+    "save_minutes": 9.0,
+    "max_steps": null
+  },
+  "seed": 17,
+  "git_commit": "b2a066acc902ef6cb8c1f6cccbc27815c3b63b4e",
+  "time": "2026-12-24T14:35:38+05:30",
+  "output_path": "reports\\runs\\probe_1p5b.json",
+  "results": {
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "torch": "2.14.1+cu130",
+    "databases_used": 40,
+    "mean_prompt_tokens": 709,
+    "mean_sequence_tokens": 947,
+    "questions_per_sequence": 2.67,
+    "generation": {
+      "precision": "bf16",
+      "loaded_gb": 2.93,
+      "budget14000": {
+        "questions": 64,
+        "batches": 4,
+        "seconds": 34.87,
+        "new_tokens": 3218,
+        "prompt_tokens": 45374,
+        "new_tokens_per_s": 92.3,
+        "questions_per_s": 1.836,
+        "peak_gb": 4.72
+      },
+      "sample_output": "SELECT DISTINCT T1.p_id FROM person AS T1 INNER JOIN taughtBy AS T2 ON T1.p_id = T2.p_id WHERE T1.hasPosition = 'Faculty_eme' AND T1.professor = 1 AND T2.course_level IN ('Level_400', 'Level_300')",
+      "budget8000": {
+        "questions": 64,
+        "batches": 9,
+        "seconds": 89.01,
+        "new_tokens": 3195,
+        "prompt_tokens": 45374,
+        "new_tokens_per_s": 35.9,
+        "questions_per_s": 0.719,
+        "peak_gb": 3.65
+      }
+    },
+    "wall_s": 509,
+    "sft": {
+      "optimizer_steps": 6,
+      "tokens": 42238,
+      "seconds": 92.91,
+      "tokens_per_s": 454.6,
+      "seconds_per_step": 15.48,
+      "longest_sequence": 1866,
+      "peak_gb": 3.35
+    },
+    "grpo": {
+      "steps": 3,
+      "first_step_s": 76.9,
+      "step_s": 68.6,
+      "weights_changed": 392,
+      "trainable_tensors": 392,
+      "peak_gb": 5.18
+    }
+  }
+}

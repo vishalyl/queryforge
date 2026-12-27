@@ -1,0 +1,10 @@
+seed: 17
+kinds: [thin, shuffle, nearmiss]
+row_cap: 20000
+keep_fraction: 0.6
+change_fraction: 0.1
+max_total_mb: 2500  # train copies (35 databases) come on top of the 475 MB of val and dev
+max_copy_mb: 80
+# long XML text in Match: keeps all altered copies of dev under max_total_mb
+leaf_row_caps: {european_football_2: 2000}
+timeout_s: 5

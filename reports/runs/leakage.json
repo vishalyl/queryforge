@@ -1,0 +1,42 @@
+{
+  "run": "leakage",
+  "command": "leakage.py",
+  "config": {
+    "table_jaccard": 0.5,
+    "question_jaccard": 0.8
+  },
+  "seed": 0,
+  "git_commit": "d1a6b9a8cb1ae5c7178cf7d89b6d53f03f92eb0d",
+  "time": "2026-12-24T13:44:59+05:30",
+  "output_path": "reports\\runs\\leakage.json",
+  "results": {
+    "counts": {
+      "train|val": {
+        "shared_databases": 0,
+        "shared_files": 0,
+        "table_overlap": 0,
+        "exact_questions": 0,
+        "similar_questions": 0,
+        "exact_gold_sql": 0
+      },
+      "train|dev": {
+        "shared_databases": 0,
+        "shared_files": 0,
+        "table_overlap": 0,
+        "exact_questions": 0,
+        "similar_questions": 0,
+        "exact_gold_sql": 0
+      },
+      "val|dev": {
+        "shared_databases": 0,
+        "shared_files": 0,
+        "table_overlap": 0,
+        "exact_questions": 0,
+        "similar_questions": 0,
+        "exact_gold_sql": 0
+      }
+    },
+    "dropped_from_train": 0,
+    "report": "reports\\leakage.json"
+  }
+}

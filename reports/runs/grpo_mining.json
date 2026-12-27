@@ -1,0 +1,61 @@
+{
+  "run": "grpo_mining",
+  "command": "mine.py select",
+  "config": {
+    "model": {
+      "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+      "quantization": "nf4",
+      "attn_implementation": "sdpa"
+    },
+    "lora": {
+      "r": 32,
+      "alpha": 64,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "rewards": {
+      "correct": 1.0,
+      "lucky": 0.3,
+      "partial": 0.15,
+      "refusal_right": 1.0,
+      "timeout_s": 5.0,
+      "workers": 2
+    },
+    "seed": 17,
+    "learning_rate": 2e-06,
+    "num_generations": 4,
+    "prompts_per_step": 4,
+    "micro_batch": 1,
+    "max_prompt_length": 1800,
+    "max_completion_length": 192,
+    "temperature": 0.8,
+    "refusal_fraction": 0.15,
+    "mining_questions": 400,
+    "time_box_minutes": 15.0,
+    "save_steps": 10,
+    "max_steps": 70,
+    "use_vllm": false
+  },
+  "seed": 17,
+  "git_commit": "d15d05b0acca586241a7315fabab8bb647fcb79c",
+  "time": "2026-12-25T11:34:05+05:30",
+  "output_path": "reports\\runs\\grpo_mining.json",
+  "results": {
+    "questions_sampled": 108,
+    "mixed": 62,
+    "all_zero": 31,
+    "all_one": 12,
+    "mean_reward": 0.283641217000592,
+    "refusal_prompts": 11,
+    "prompts": "data\\processed\\grpo_prompts.jsonl"
+  }
+}

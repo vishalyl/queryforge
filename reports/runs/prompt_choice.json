@@ -1,0 +1,40 @@
+{
+  "run": "prompt_choice",
+  "command": "choose_prompt.py",
+  "config": {
+    "rule": "higher EX on val300, untrained model"
+  },
+  "seed": 17,
+  "git_commit": "60c27e1bd0a9587f4172755886adeaa8f638e9de",
+  "time": "2026-12-24T15:18:05+05:30",
+  "output_path": "reports\\runs\\prompt_choice.json",
+  "results": {
+    "chosen": "prompt_noexamples",
+    "scores": {
+      "prompt": {
+        "run": "score_base_val300",
+        "ex": {
+          "n": 300,
+          "value": 21.333333333333332,
+          "ci95": [
+            16.67,
+            26.0
+          ]
+        },
+        "hash": "141686236d54fdbd277d2b1ee9a72ba696a1d45f2992712a8da7a442ce961e4c"
+      },
+      "prompt_noexamples": {
+        "run": "score_base-noexamples_val300",
+        "ex": {
+          "n": 300,
+          "value": 25.0,
+          "ci95": [
+            20.0,
+            30.0
+          ]
+        },
+        "hash": "8196df684770f44cebda2daf7a9d9e81f95e9a6cb2cb032cbf5052f8429f4fed"
+      }
+    }
+  }
+}

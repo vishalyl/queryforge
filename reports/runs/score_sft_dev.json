@@ -1,0 +1,125 @@
+{
+  "run": "score_sft_dev",
+  "command": "report.py sft_dev sft_val_refusal sft_handmade_refusal sft_dev_refusal grpo_dev grpo_val_refusal grpo_handmade_refusal grpo_dev_refusal",
+  "config": {
+    "timeout_s": 30.0,
+    "workers": 2,
+    "slow_s": 10.0,
+    "split": "dev",
+    "bootstrap_resamples": 10000
+  },
+  "seed": 17,
+  "git_commit": "d15d05b0acca586241a7315fabab8bb647fcb79c",
+  "time": "2026-12-25T14:25:49+05:30",
+  "output_path": "reports\\runs\\score_sft_dev.json",
+  "results": {
+    "n": 1534,
+    "answerable": 1534,
+    "unanswerable": 0,
+    "ex": {
+      "n": 1534,
+      "value": 31.877444589308997,
+      "ci95": [
+        29.53,
+        34.22
+      ]
+    },
+    "robust_ex": {
+      "n": 1534,
+      "value": 29.07431551499348,
+      "ci95": [
+        26.79,
+        31.36
+      ]
+    },
+    "lucky_rate": 8.793456032719837,
+    "coverage": 91.41104294478528,
+    "by_difficulty": {
+      "challenging": {
+        "n": 145,
+        "value": 15.172413793103448,
+        "ci95": [
+          9.66,
+          21.38
+        ]
+      },
+      "moderate": {
+        "n": 464,
+        "value": 20.689655172413794,
+        "ci95": [
+          17.03,
+          24.57
+        ]
+      },
+      "simple": {
+        "n": 925,
+        "value": 40.108108108108105,
+        "ci95": [
+          36.97,
+          43.24
+        ]
+      }
+    },
+    "executable": {
+      "n": 1534,
+      "value": 62.64667535853977,
+      "ci95": [
+        60.23,
+        65.06
+      ]
+    },
+    "false_refusals": {
+      "n": 1534,
+      "value": 5.345501955671447,
+      "ci95": [
+        4.24,
+        6.52
+      ]
+    },
+    "statuses": {
+      "ok": 489,
+      "pred_error": 490,
+      "refused": 82,
+      "timeout": 1,
+      "wrong": 472
+    },
+    "generations": "reports\\preds\\sft_dev.gen.jsonl",
+    "generations_sha256": "3890a0deba90be511c7389644cc940c7bb45d36c943c934bb9d9066ffc4025aa",
+    "verdicts_path": "reports\\preds\\sft_dev.jsonl",
+    "altered_databases": [
+      "california_schools",
+      "card_games",
+      "codebase_community",
+      "debit_card_specializing",
+      "european_football_2",
+      "financial",
+      "formula_1",
+      "student_club",
+      "superhero",
+      "thrombosis_prediction",
+      "toxicology"
+    ],
+    "slow": [
+      {
+        "first": {
+          "id": "dev-518",
+          "correct": false,
+          "status": "timeout",
+          "gold_s": 0.0,
+          "total_s": 30.015000000000327,
+          "difficulty": "moderate",
+          "error": null
+        },
+        "alone": {
+          "id": "dev-518",
+          "correct": false,
+          "status": "timeout",
+          "gold_s": 0.0,
+          "total_s": 30.03099999999995,
+          "difficulty": "moderate",
+          "error": null
+        }
+      }
+    ]
+  }
+}

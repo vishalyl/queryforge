@@ -1,0 +1,175 @@
+{
+  "run": "gold_vs_gold_dev",
+  "command": "eval_dev.py",
+  "config": {
+    "timeout_s": 30.0,
+    "workers": 2,
+    "slow_s": 10.0
+  },
+  "seed": 0,
+  "git_commit": "b9521494341b66d179583b04072340212a145663-dirty",
+  "time": "2026-12-24T14:03:26+05:30",
+  "output_path": "reports\\runs\\gold_vs_gold_dev.json",
+  "results": {
+    "overall": {
+      "n": 1534,
+      "correct": 1531,
+      "ex": 99.80443285528031
+    },
+    "by_difficulty": {
+      "challenging": {
+        "n": 145,
+        "correct": 144,
+        "ex": 99.3103448275862
+      },
+      "moderate": {
+        "n": 464,
+        "correct": 463,
+        "ex": 99.78448275862068
+      },
+      "simple": {
+        "n": 925,
+        "correct": 924,
+        "ex": 99.89189189189189
+      }
+    },
+    "statuses": {
+      "ok": 1531,
+      "timeout": 3
+    },
+    "predictions": "gold",
+    "dev_json_sha256": "630272f2b1c44d8cef2c3b246f623355cf0bbc1e832c81061df895530dfc2f06",
+    "slow": [
+      {
+        "first": {
+          "id": "dev-518",
+          "correct": false,
+          "status": "timeout",
+          "gold_s": 0.0,
+          "total_s": 30.046000000002095,
+          "difficulty": "moderate",
+          "error": null
+        },
+        "alone": {
+          "id": "dev-518",
+          "correct": false,
+          "status": "timeout",
+          "gold_s": 0.0,
+          "total_s": 30.031999999999243,
+          "difficulty": "moderate",
+          "error": null
+        }
+      },
+      {
+        "first": {
+          "id": "dev-596",
+          "correct": true,
+          "status": "ok",
+          "gold_s": 8.780999999995402,
+          "total_s": 16.92199999999866,
+          "difficulty": "simple",
+          "error": null
+        },
+        "alone": {
+          "id": "dev-596",
+          "correct": false,
+          "status": "timeout",
+          "gold_s": 10.68699999999808,
+          "total_s": 30.60899999999674,
+          "difficulty": "simple",
+          "error": null
+        }
+      },
+      {
+        "first": {
+          "id": "dev-646",
+          "correct": false,
+          "status": "timeout",
+          "gold_s": 0.0,
+          "total_s": 30.014999999999418,
+          "difficulty": "simple",
+          "error": null
+        },
+        "alone": {
+          "id": "dev-646",
+          "correct": true,
+          "status": "ok",
+          "gold_s": 16.4690000000046,
+          "total_s": 24.484000000004016,
+          "difficulty": "simple",
+          "error": null
+        }
+      },
+      {
+        "first": {
+          "id": "dev-701",
+          "correct": false,
+          "status": "timeout",
+          "gold_s": 0.0,
+          "total_s": 30.014999999999418,
+          "difficulty": "challenging",
+          "error": null
+        },
+        "alone": {
+          "id": "dev-701",
+          "correct": false,
+          "status": "timeout",
+          "gold_s": 0.0,
+          "total_s": 30.015999999995984,
+          "difficulty": "challenging",
+          "error": null
+        }
+      },
+      {
+        "first": {
+          "id": "dev-1016",
+          "correct": true,
+          "status": "ok",
+          "gold_s": 1.875,
+          "total_s": 16.70300000000134,
+          "difficulty": "challenging",
+          "error": null
+        },
+        "alone": {
+          "id": "dev-1016",
+          "correct": true,
+          "status": "ok",
+          "gold_s": 2.0940000000045984,
+          "total_s": 3.9530000000013388,
+          "difficulty": "challenging",
+          "error": null
+        }
+      }
+    ],
+    "not_correct": [
+      {
+        "id": "dev-518",
+        "correct": false,
+        "status": "timeout",
+        "gold_s": 0.0,
+        "total_s": 30.031999999999243,
+        "difficulty": "moderate",
+        "error": null
+      },
+      {
+        "id": "dev-596",
+        "correct": false,
+        "status": "timeout",
+        "gold_s": 10.68699999999808,
+        "total_s": 30.60899999999674,
+        "difficulty": "simple",
+        "error": null
+      },
+      {
+        "id": "dev-701",
+        "correct": false,
+        "status": "timeout",
+        "gold_s": 0.0,
+        "total_s": 30.015999999995984,
+        "difficulty": "challenging",
+        "error": null
+      }
+    ],
+    "verdicts_path": "reports\\preds\\gold_vs_gold_dev.jsonl"
+  }
+}

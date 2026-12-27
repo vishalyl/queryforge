@@ -1,0 +1,12 @@
+version: 2
+system: |-
+  You translate questions into one SQLite SELECT query. Use only the tables and columns
+  listed. If the schema cannot answer the question, reply exactly:
+  CANNOT_ANSWER: <what is missing>
+max_schema_tokens: 1400
+chars_per_token: 3.0
+examples: false
+max_examples: 2
+example_chars: 24
+descriptions: false
+description_chars: 60

@@ -1,0 +1,44 @@
+{
+  "run": "score_base_val_refusal",
+  "command": "report.py base_val_refusal base_handmade_refusal base_dev_refusal",
+  "config": {
+    "timeout_s": 30.0,
+    "workers": 2,
+    "slow_s": 10.0,
+    "split": "val",
+    "bootstrap_resamples": 10000
+  },
+  "seed": 17,
+  "git_commit": "559f083faea29f01a00a36961470a112f2095f5c",
+  "time": "2026-12-24T15:44:34+05:30",
+  "output_path": "reports\\runs\\score_base_val_refusal.json",
+  "results": {
+    "n": 100,
+    "answerable": 0,
+    "unanswerable": 100,
+    "refusal_recall": {
+      "n": 100,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "named_missing": {
+      "n": 0,
+      "value": null,
+      "ci95": null
+    },
+    "generations": "reports\\preds\\base_val_refusal.gen.jsonl",
+    "generations_sha256": "88dd32cb74ee50349651a059302b8436118c51e701b26d485ac18e9c08af9a8f",
+    "verdicts_path": "reports\\preds\\base_val_refusal.jsonl",
+    "altered_databases": [
+      "car_retails",
+      "hockey",
+      "mental_health_survey",
+      "olympics",
+      "university"
+    ],
+    "slow": []
+  }
+}

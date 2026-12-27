@@ -1,0 +1,7 @@
+seed: 17
+val_databases: [superstore, hockey, university, car_retails, mental_health_survey, olympics]
+val_min_databases: 3
+val_min_questions: 300
+val_sample_size: 300
+min_gold_pass: 0.95
+gold_timeout_s: 30

@@ -1,0 +1,47 @@
+{
+  "run": "score_sft_val_refusal",
+  "command": "report.py sft_dev sft_val_refusal sft_handmade_refusal sft_dev_refusal grpo_dev grpo_val_refusal grpo_handmade_refusal grpo_dev_refusal",
+  "config": {
+    "timeout_s": 30.0,
+    "workers": 2,
+    "slow_s": 10.0,
+    "split": "val",
+    "bootstrap_resamples": 10000
+  },
+  "seed": 17,
+  "git_commit": "d15d05b0acca586241a7315fabab8bb647fcb79c",
+  "time": "2026-12-25T14:25:49+05:30",
+  "output_path": "reports\\runs\\score_sft_val_refusal.json",
+  "results": {
+    "n": 100,
+    "answerable": 0,
+    "unanswerable": 100,
+    "refusal_recall": {
+      "n": 100,
+      "value": 57.0,
+      "ci95": [
+        48.0,
+        66.0
+      ]
+    },
+    "named_missing": {
+      "n": 57,
+      "value": 12.280701754385966,
+      "ci95": [
+        5.26,
+        21.05
+      ]
+    },
+    "generations": "reports\\preds\\sft_val_refusal.gen.jsonl",
+    "generations_sha256": "d3a12d114e4b77cd37b69f5f78481540eea8a5386b7b108f07bab39aaff2baa1",
+    "verdicts_path": "reports\\preds\\sft_val_refusal.jsonl",
+    "altered_databases": [
+      "car_retails",
+      "hockey",
+      "mental_health_survey",
+      "olympics",
+      "university"
+    ],
+    "slow": []
+  }
+}
