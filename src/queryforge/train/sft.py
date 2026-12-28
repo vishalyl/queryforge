@@ -12,7 +12,14 @@ from pathlib import Path
 from typing import Any
 
 from queryforge.config import data_dir, load_config
-from queryforge.data.conversations import Example, Prompter, SchemaStore, group_turns, load_prompt, prompt_hash
+from queryforge.data.conversations import (
+    Example,
+    Prompter,
+    SchemaStore,
+    group_turns,
+    load_prompt,
+    prompt_hash,
+)
 from queryforge.data.refusals import build_refusals
 from queryforge.data.sets import load_set
 from queryforge.runs import save_run, sha256_file

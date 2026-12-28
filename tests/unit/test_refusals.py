@@ -1,14 +1,13 @@
 from __future__ import annotations
 
+import random
 from pathlib import Path
 
 from queryforge.data.conversations import Example, SchemaStore, group_turns, hide, target_text
+from queryforge.data.leakage import SplitData, check, training_drop_list
 from queryforge.data.refusals import build_refusals, hide_needed
 from queryforge.data.schema_text import PromptConfig, render
-from queryforge.data.leakage import SplitData, check, training_drop_list
 from queryforge.evaluate.generate import token_batches
-
-import random
 
 QUESTION = Example(
     "q1", "shop", "Which segment has most orders?", "", "SELECT Segment FROM customers WHERE City = 'Pune'"

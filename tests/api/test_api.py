@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import importlib.util
 import json
 import sqlite3
+import sys
 import time
 from collections.abc import Generator
 from pathlib import Path
@@ -10,6 +12,7 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
+from queryforge.api import model_host
 from queryforge.api.app import create_app
 from queryforge.api.model_host import ModelHost, ServeConfig
 from tests.conftest import build_shop
@@ -225,3 +228,25 @@ def test_the_right_answer_to_a_benchmark_question_is_its_reference_sql(data: Pat
     # a question that cannot be answered has no right answer to show
     assert client.get("/api/databases/shop/examples/ref-x/reference").status_code == 404
     assert client.get("/api/databases/shop/examples/dev-9/reference").status_code == 404
+
+
+def test_a_reference_query_that_is_not_a_select_gives_a_readable_error(data: Path, tmp_path: Path) -> None:
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    run = {"id": "dev-1", "db_id": "shop", "output": "SELECT 1", "verdict": "wrong", "gold_sql": "DROP TABLE customers"}
+    (reports / "demo_runs.json").write_text(json.dumps({"stages": {"grpo": {"dev-1": run}}}), encoding="utf-8")
+    found = TestClient(create_app(data, reports, FakeModel())).get("/api/databases/shop/examples/dev-1/reference")
+    assert found.json()["error"]["code"] == "sql_error"
+
+
+def test_the_server_module_loads_and_answers_without_windows(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    lock = tmp_path / ".gpu.lock"
+    lock.write_text("x", encoding="utf-8")
+    monkeypatch.setitem(sys.modules, "msvcrt", None)  # importing it now fails, as on Linux and macOS
+    spec = importlib.util.spec_from_file_location("model_host_elsewhere", model_host.__file__)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, "model_host_elsewhere", module)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(sys, "platform", "linux")
+    assert module.gpu_job_running(lock) is False

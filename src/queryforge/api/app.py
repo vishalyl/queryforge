@@ -31,6 +31,7 @@ from queryforge.api.stream import Pipeline, result_payload
 from queryforge.api.uploads import MAX_CSV_FILES, MAX_SQLITE, create_upload
 from queryforge.config import REPO, data_dir
 from queryforge.sql.execute import SqlError, SqlTimeout
+from queryforge.sql.guard import SqlRejected
 
 PORT = 8101
 WARM = "formula_1"  # the database the page opens on
@@ -138,7 +139,7 @@ def create_app(data: Path | None = None, reports: Path = REPO / "reports", model
             raise ApiError("not_found", "There is no reference answer for that example.")
         try:
             result = sql.run(catalog.get(db_id).path, gold)
-        except (SqlError, SqlTimeout) as error:
+        except (SqlError, SqlTimeout, SqlRejected) as error:
             raise ApiError("sql_error", f"The reference query did not run: {error}") from error
         return schemas.Reference(sql=gold, result=result_payload(result))
 

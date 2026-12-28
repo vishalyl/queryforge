@@ -36,7 +36,7 @@ Supervised training made the difference. The reinforcement learning step was sho
 | SQL checks | sqlglot, SQLite |
 | Service | FastAPI |
 | Web app | React, TypeScript, Three.js |
-| Checks | Pytest, mypy, Ruff, and the scoring code compared with published results |
+| Checks | Pytest, Ruff, and the scoring code compared with published results |
 
 ## Run it
 

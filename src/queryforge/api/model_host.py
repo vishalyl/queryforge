@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import gc
-import msvcrt
 import os
 import queue
 import sys
@@ -33,12 +32,14 @@ class ServeConfig(Strict):
     load_seconds: float = 300.0  # the same while it is being loaded
 
 
-def gpu_job_running(lock: Path = REPO.parents[1] / "tools" / ".gpu.lock") -> bool:
+def gpu_job_running(lock: Path = REPO.parent.parent / "tools" / ".gpu.lock") -> bool:
     """True while a training or evaluation job holds the machine-wide GPU lock."""
     if os.environ.get("LAB_GPU_LOCK_HELD"):  # this app was itself started under that lock
         return False
-    if not lock.is_file():
+    if sys.platform != "win32" or not lock.is_file():  # the lock is only ever taken on Windows
         return False
+    import msvcrt
+
     fd = os.open(lock, os.O_RDWR | os.O_BINARY)
     try:
         os.lseek(fd, _LOCK_BYTE, os.SEEK_SET)

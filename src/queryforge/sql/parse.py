@@ -13,7 +13,7 @@ from sqlglot import exp
 from sqlglot.errors import SqlglotError
 from sqlglot.optimizer.qualify import qualify
 from sqlglot.optimizer.scope import traverse_scope
-from sqlglot.tokens import Token, TokenType
+from sqlglot.tokenizer_core import Token, TokenType
 
 from queryforge.data.schema import Schema
 
@@ -196,7 +196,7 @@ def used_names(sql: str, schema: Schema) -> tuple[set[str], set[str]]:
             node.set("this", node.this.lower())
         tree = qualify(
             tree,
-            schema=mapping,
+            schema=dict(mapping),
             dialect="sqlite",
             validate_qualify_columns=False,
             quote_identifiers=False,
